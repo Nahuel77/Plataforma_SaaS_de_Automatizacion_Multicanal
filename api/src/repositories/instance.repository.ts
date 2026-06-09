@@ -1,6 +1,5 @@
-import { PrismaClient, Prisma } from "@prisma/client";
-
-const prisma = new PrismaClient();
+import { prisma } from "../config/prisma";
+import { Prisma } from "@prisma/client";
 
 export class InstanceRepository {
   async create(data: { name: string; accessToken: string; status: string }) {
