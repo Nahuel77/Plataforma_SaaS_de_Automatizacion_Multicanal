@@ -1,0 +1,48 @@
+# Documento de Requerimientos
+
+## Plataforma SaaS de Automatización Multicanal
+
+**Versión:** 1.0  
+**Estado:** Diseño inicial  
+**Enfoque:** Monolito modular escalable (Node.js + TypeScript)
+
+---
+
+# 1. Objetivo
+
+Desarrollar una plataforma SaaS multicliente (multi-tenant) para automatizar la comunicación entre empresas y sus clientes mediante canales como WhatsApp e Instagram.
+
+El sistema debe permitir:
+
+- Gestión de conversaciones
+- Automatización de respuestas
+- Gestion de turnos (ajenda, reserva y cambios)
+- Envío de campañas
+- Gestión de contactos
+- Historial completo de mensajes
+- Escalabilidad de 20 a 500+ clientes sin rediseño arquitectónico
+
+---
+
+# 2. Objetivos de negocio
+
+## Fase inicial (0–20 clientes)
+
+- Validación del producto
+- Bajo costo operativo
+- Iteración rápida
+- Infraestructura simple
+
+## Fase intermedia (20–100 clientes)
+
+- Monetización estable
+- Planes de suscripción
+- Automatización de procesos
+- Observabilidad básica
+
+## Fase de escalado (100–500+ clientes)
+
+- Escalado horizontal de API y workers
+- Optimización de base de datos
+- Separación de componentes críticos
+- Alta disponibilidad básica
