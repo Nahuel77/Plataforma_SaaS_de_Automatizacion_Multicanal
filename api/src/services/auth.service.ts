@@ -49,6 +49,18 @@ class AuthService {
   async logout() {
     return true; //eliminar el token en el front
   }
+
+  async refresh() {
+    throw new Error("Not implemented");
+  }
+
+  async forgotPassword() {
+    throw new Error("Not implemented");
+  }
+
+  async resetPassword() {
+    throw new Error("Not implemented");
+  }
 }
 
 export const authService = new AuthService();

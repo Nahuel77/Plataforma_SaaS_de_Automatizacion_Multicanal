@@ -6,13 +6,14 @@ import {
   updateInstanceStatus,
   deleteInstanceController,
 } from "../controllers/instance.controller";
+import { authMiddleware } from "../middlewares/auth.middleware";
 
 const router = Router();
 
-router.post("/", createInstance);
-router.get("/", getInstances);
-router.get("/:id", getInstanceById);
-router.patch("/:id/status", updateInstanceStatus);
-router.delete("/:id", deleteInstanceController);
+router.post("/", authMiddleware, createInstance);
+router.get("/", authMiddleware, getInstances);
+router.get("/:id", authMiddleware, getInstanceById);
+router.patch("/:id/status", authMiddleware, updateInstanceStatus);
+router.delete("/:id", authMiddleware, deleteInstanceController);
 
 export default router;
