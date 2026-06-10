@@ -2,8 +2,8 @@ import { Router } from "express";
 import {
   forgotPassword,
   login,
-  logout,
-  refresh,
+  // logout,
+  // refresh,
   register,
   resetPassword,
 } from "../controllers/auth.controller";
@@ -13,8 +13,8 @@ const router = Router();
 
 router.post("/register", register);
 router.post("/login", login);
-router.post("/logout", authMiddleware, logout);
-router.post("/refresh", authMiddleware, refresh);
+// router.post("/logout", authMiddleware, logout);
+// router.post("/refresh", authMiddleware, refresh);
 router.post("/forgot-password", forgotPassword);
 router.post("/reset-password", resetPassword);
 

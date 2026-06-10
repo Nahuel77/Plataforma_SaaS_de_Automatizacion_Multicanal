@@ -1,7 +1,7 @@
 import bcrypt from "bcryptjs";
-import { RegisterDTO } from "../dto/RegisterDTO";
 import { AuthRepository } from "../repositories/auth.repository";
 import { jwtService } from "./jwt.service";
+import { RegisterDTO } from "../validations/auth.schemas";
 
 class AuthService {
   private repository = new AuthRepository();
@@ -47,7 +47,7 @@ class AuthService {
   }
 
   async logout() {
-    return true; //eliminar el token en el front
+    throw new Error("Not implemented");
   }
 
   async refresh() {

@@ -1,6 +1,5 @@
 import { prisma } from "../config/prisma";
-import { Prisma } from "@prisma/client";
-import { RegisterDTO } from "../dto/RegisterDTO";
+import { RegisterDTO } from "../validations/auth.schemas";
 
 export class AuthRepository {
   async findByEmail(email: string) {

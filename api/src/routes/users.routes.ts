@@ -10,9 +10,8 @@ import { authMiddleware } from "../middlewares/auth.middleware";
 const router = Router();
 
 router.get("/me", authMiddleware, getUserInfo);
-// router.patch("/me", patchUserInfo); mirar que info puede cambiar el usuario
-// router.patch("/me/password", changePassword); manejado por auth actualmente
-// no es igual recuperar pass sin logear a cambiar cuando ya se esta logeado.
+router.patch("/me", patchUserInfo);
+router.patch("/me/password", changePassword);
 router.delete("/me", authMiddleware, deleteUser);
 
 export default router;
