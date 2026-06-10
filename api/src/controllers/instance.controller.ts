@@ -3,7 +3,7 @@ import { instanceService } from "../services/instance.service";
 import { InstanceStatus } from "../domain/enums/instance-status.enum";
 
 export async function createInstance(req: Request, res: Response) {
-  const result = await instanceService.create(req.body);
+  const result = await instanceService.create(req.body, req.user.id);
 
   return res.status(201).json(result);
 }

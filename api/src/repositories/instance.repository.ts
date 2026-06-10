@@ -1,8 +1,14 @@
 import { prisma } from "../config/prisma";
 import { Prisma } from "@prisma/client";
+import { InstanceStatus } from "../domain/enums/instance-status.enum";
 
 export class InstanceRepository {
-  async create(data: { name: string; accessToken: string; status: string }) {
+  async create(data: {
+    name: string;
+    accessToken: string;
+    status: InstanceStatus;
+    userId: string;
+  }) {
     return prisma.instance.create({
       data,
     });

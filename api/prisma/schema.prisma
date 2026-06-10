@@ -20,6 +20,9 @@ model Instance {
 
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
 }
 
 model User {
@@ -27,7 +30,10 @@ model User {
   email       String   @unique
   password    String
   mainPhone   String
+
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
   deletedAt   DateTime?
+
+  instances Instance[]
 }

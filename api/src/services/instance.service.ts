@@ -4,11 +4,12 @@ import { instanceRepository } from "../repositories/instance.repository";
 import { InstanceStatus } from "../domain/enums/instance-status.enum";
 
 export class InstanceService {
-  async create(data: CreateInstanceDto) {
+  async create(data: CreateInstanceDto, userId: string) {
     return instanceRepository.create({
       name: data.name,
       accessToken: crypto.randomBytes(32).toString("hex"),
-      status: "created",
+      status: InstanceStatus.CREATED,
+      userId,
     });
   }
 
