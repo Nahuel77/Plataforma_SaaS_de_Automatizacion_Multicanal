@@ -1,7 +1,7 @@
 import jwt from "jsonwebtoken";
 import { JwtPayload } from "../types/jwt-payload";
 
-class JwtService {
+export class JwtService {
   generateToken(payload: JwtPayload) {
     return jwt.sign(payload, process.env.JWT_SECRET!, {
       expiresIn: "7d",

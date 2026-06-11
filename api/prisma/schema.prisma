@@ -12,28 +12,59 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-model Instance {
-  id          String   @id @default(uuid())
-  name        String
-  accessToken String   @unique
-  status      String
-
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-
-  userId    String
-  user      User     @relation(fields: [userId], references: [id])
+enum ChannelType {
+  WHATSAPP
+  INSTAGRAM
 }
 
 model User {
-  id          String   @id @default(uuid())
-  email       String   @unique
-  password    String
-  mainPhone   String
+  id        String @id @default(uuid())
+  email     String @unique
+  password  String
+  mainPhone String
 
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-  deletedAt   DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
 
   instances Instance[]
+}
+
+model Instance {
+  id          String @id @default(uuid())
+  name        String
+  accessToken String @unique
+  status      String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  channels Channel[]
+}
+
+model Channel {
+  id String @id @default(uuid())
+
+  instanceId String
+  instance   Instance @relation(fields: [instanceId], references: [id], onDelete: Cascade)
+
+  type ChannelType
+
+  externalId String?
+  status     String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model WebhookLog {
+  id String @id @default(uuid())
+
+  event   String
+  payload Json
+
+  createdAt DateTime @default(now())
 }

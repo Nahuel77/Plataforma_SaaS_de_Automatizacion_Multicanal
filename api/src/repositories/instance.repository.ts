@@ -15,7 +15,7 @@ export class InstanceRepository {
   }
 
   async findAll() {
-    return prisma.instance.findMany();
+    return prisma.instance.findMany(); // filtrar por usuario
   }
 
   async findById(id: string) {

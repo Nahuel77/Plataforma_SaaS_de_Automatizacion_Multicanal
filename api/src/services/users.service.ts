@@ -3,8 +3,8 @@ import { UsersRepository } from "../repositories/users.repository";
 export class UsersService {
   constructor(private readonly usersRepository: UsersRepository) {}
 
-  async getUserInfo(email: string) {
-    return this.usersRepository.findByEmail(email);
+  async getUserInfo(id: string) {
+    return this.usersRepository.findByEmail(id);
   }
 
   async deleteUser(id: string) {

@@ -1,9 +1,9 @@
 import { Request, Response } from "express";
 import { userService } from "../services/users.service";
-import { updateUserSchema } from "../validations/users.schemas";
+// import { updateUserSchema } from "../validations/users.schemas";
 
 export async function getUserInfo(req: Request, res: Response) {
-  const result = await userService.getUserInfo(req.user.id);
+  const result = await userService.getUserInfo(req.user?.userId);
 
   return res.json(result);
 }
@@ -27,7 +27,7 @@ export async function getUserInfo(req: Request, res: Response) {
 // }
 
 export async function deleteUser(req: Request, res: Response) {
-  await userService.deleteUser(req.user.id);
+  await userService.deleteUser(req.user?.userId);
 
   return res.status(204).send();
 }
