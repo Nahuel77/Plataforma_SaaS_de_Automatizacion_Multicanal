@@ -13,6 +13,14 @@ export class ChannelRepository {
       data,
     });
   }
+
+  async findById(id: string) {
+    return prisma.channel.findUnique({
+      where: {
+        id,
+      },
+    });
+  }
 }
 
 export const channelRepository = new ChannelRepository();

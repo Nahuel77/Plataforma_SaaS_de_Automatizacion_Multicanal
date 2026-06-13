@@ -1,9 +1,28 @@
-import { CreateChannelInput } from "../validations/channel.schemas";
+// import { CreateChannelInput } from "../validations/channel.schemas";
+import axios from "axios";
 
 export class EvolutionService {
-  async createInstance(data: CreateChannelInput) {}
+  async createInstance(instanceName: string) {
+    const response = await axios.post(
+      `${process.env.EVOLUTION_API_URL}/instance/create`,
+      { instanceName, integration: "WHATSAPP-BAILEYS" },
+      { headers: { apikey: process.env.EVOLUTION_API_KEY } },
+    );
+    return response.data;
+  }
 
-  async getQrCode() {}
+  async getQrCode(instanceName: string) {
+    const response = await axios.get(
+      `${process.env.EVOLUTION_API_URL}/instance/connect/${instanceName}`,
+      {
+        headers: {
+          apikey: process.env.EVOLUTION_API_KEY,
+        },
+      },
+    );
+
+    return response.data;
+  }
 
   async getStatus() {}
 

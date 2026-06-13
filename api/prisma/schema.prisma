@@ -54,6 +54,8 @@ model Channel {
   type ChannelType
 
   externalId String?
+  externalName String?
+  
   status     String
 
   createdAt DateTime @default(now())
