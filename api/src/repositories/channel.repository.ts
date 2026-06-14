@@ -1,4 +1,5 @@
 import { prisma } from "../config/prisma";
+import { Channel } from "@prisma/client";
 
 export interface CreateChannelData {
   instanceId: string;
@@ -20,6 +21,13 @@ export class ChannelRepository {
       where: {
         id,
       },
+    });
+  }
+
+  async update(id: string, data: Partial<Channel>) {
+    return prisma.channel.update({
+      where: { id },
+      data,
     });
   }
 }

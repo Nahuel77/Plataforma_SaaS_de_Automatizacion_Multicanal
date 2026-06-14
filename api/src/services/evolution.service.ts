@@ -42,7 +42,35 @@ export class EvolutionService {
 
   async getStatus() {}
 
-  async sendMessage() {}
+  async sendMessage(instanceName: string, to: string, message: string) {
+    const response = await axios.post(
+      `${process.env.EVOLUTION_API_URL}/message/sendText/${instanceName}`,
+      {
+        number: to,
+        text: message,
+      },
+      {
+        headers: {
+          apikey: process.env.EVOLUTION_API_KEY,
+        },
+      },
+    );
+
+    return response.data;
+  }
+
+  async logout(instanceName: string) {
+    const response = await axios.delete(
+      `${process.env.EVOLUTION_API_URL}/instance/logout/${instanceName}`,
+      {
+        headers: {
+          apikey: process.env.EVOLUTION_API_KEY,
+        },
+      },
+    );
+
+    return response.data;
+  }
 }
 
 export const evolutionService = new EvolutionService();
