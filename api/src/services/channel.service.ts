@@ -9,11 +9,13 @@ export class ChannelService {
     const evolutionInstance = await evolutionService.createInstance(
       evolutionInstanceName,
     );
+
     return channelRepository.create({
       instanceId: data.instanceId,
       type: data.type,
       status: "CONNECTING",
       externalId: evolutionInstance.instance.instanceId,
+      externalName: evolutionInstance.instance.instanceName,
     });
   }
 
@@ -29,6 +31,31 @@ export class ChannelService {
     }
 
     return evolutionService.getQrCode(channel.externalName);
+  }
+
+  async getStatus(channelId: string) {
+    const channel = await channelRepository.findById(channelId);
+
+    if (!channel) {
+      throw new Error("Channel not found");
+    }
+
+    const instances = await evolutionService.fetchInstances(
+      channel.externalName!,
+    );
+
+    const instance = instances[0];
+
+    if (!instance) {
+      throw new Error("Evolution instance not found");
+    }
+
+    return {
+      connected: instance.connectionStatus === "open",
+      status: instance.connectionStatus,
+      number: instance.number,
+      profileName: instance.profileName,
+    };
   }
 }
 

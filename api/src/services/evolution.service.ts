@@ -24,6 +24,22 @@ export class EvolutionService {
     return response.data;
   }
 
+  async fetchInstances(instanceName: string) {
+    const response = await axios.get(
+      `${process.env.EVOLUTION_API_URL}/instance/fetchInstances`,
+      {
+        params: {
+          instanceName,
+        },
+        headers: {
+          apikey: process.env.EVOLUTION_API_KEY,
+        },
+      },
+    );
+
+    return response.data;
+  }
+
   async getStatus() {}
 
   async sendMessage() {}

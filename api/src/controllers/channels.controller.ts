@@ -27,3 +27,11 @@ export async function getQrCode(req: Request, res: Response) {
 
   return res.json(result);
 }
+
+export async function getStatus(req: Request, res: Response) {
+  const id = req.params.id as string;
+
+  const result = await channelService.getStatus(id);
+
+  return res.json(result);
+}

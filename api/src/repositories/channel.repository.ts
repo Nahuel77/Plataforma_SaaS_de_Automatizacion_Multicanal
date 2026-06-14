@@ -5,6 +5,7 @@ export interface CreateChannelData {
   type: "WHATSAPP" | "INSTAGRAM";
   status: string;
   externalId?: string | null;
+  externalName?: string | null;
 }
 
 export class ChannelRepository {
