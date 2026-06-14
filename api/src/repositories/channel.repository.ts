@@ -30,6 +30,12 @@ export class ChannelRepository {
       data,
     });
   }
+
+  async delete(id: string) {
+    return prisma.channel.delete({
+      where: { id },
+    });
+  }
 }
 
 export const channelRepository = new ChannelRepository();

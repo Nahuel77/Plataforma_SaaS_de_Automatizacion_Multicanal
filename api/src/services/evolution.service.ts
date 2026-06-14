@@ -71,6 +71,19 @@ export class EvolutionService {
 
     return response.data;
   }
+
+  async deleteInstance(instanceName: string) {
+    const response = await axios.delete(
+      `${process.env.EVOLUTION_API_URL}/instance/delete/${instanceName}`,
+      {
+        headers: {
+          apikey: process.env.EVOLUTION_API_KEY,
+        },
+      },
+    );
+
+    return response.data;
+  }
 }
 
 export const evolutionService = new EvolutionService();

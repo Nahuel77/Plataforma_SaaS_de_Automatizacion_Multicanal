@@ -61,4 +61,16 @@ export async function disconnect(req: Request, res: Response) {
   return res.json(result);
 }
 
-export async function deleteChannel(req: Request, res: Response) {}
+export async function deleteChannel(req: Request, res: Response) {
+  try {
+    const result = await channelService.deleteChannel(req.params.id as string);
+
+    return res.json(result);
+  } catch (error) {
+    console.error(error);
+
+    return res.status(500).json({
+      error: "Failed to delete channel",
+    });
+  }
+}

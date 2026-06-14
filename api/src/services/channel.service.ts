@@ -96,6 +96,24 @@ export class ChannelService {
 
     return result;
   }
+
+  async deleteChannel(channelId: string) {
+    const channel = await channelRepository.findById(channelId);
+
+    if (!channel) {
+      throw new Error("Channel not found");
+    }
+
+    if (channel.externalName) {
+      await evolutionService.deleteInstance(channel.externalName);
+    }
+
+    await channelRepository.delete(channelId);
+
+    return {
+      success: true,
+    };
+  }
 }
 
 export const channelService = new ChannelService();
