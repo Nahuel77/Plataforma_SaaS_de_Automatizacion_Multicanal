@@ -40,8 +40,6 @@ export class EvolutionService {
     return response.data;
   }
 
-  async getStatus() {}
-
   async sendMessage(instanceName: string, to: string, message: string) {
     const response = await axios.post(
       `${process.env.EVOLUTION_API_URL}/message/sendText/${instanceName}`,
@@ -75,6 +73,26 @@ export class EvolutionService {
   async deleteInstance(instanceName: string) {
     const response = await axios.delete(
       `${process.env.EVOLUTION_API_URL}/instance/delete/${instanceName}`,
+      {
+        headers: {
+          apikey: process.env.EVOLUTION_API_KEY,
+        },
+      },
+    );
+
+    return response.data;
+  }
+
+  async setWebhook(instanceName: string, webhookUrl: string) {
+    const response = await axios.post(
+      `${process.env.EVOLUTION_API_URL}/webhook/set/${instanceName}`,
+      {
+        webhook: {
+          enabled: true,
+          url: webhookUrl,
+          events: ["MESSAGES_UPSERT"],
+        },
+      },
       {
         headers: {
           apikey: process.env.EVOLUTION_API_KEY,

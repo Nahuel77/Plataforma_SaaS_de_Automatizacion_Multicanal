@@ -7,17 +7,29 @@ import { messageDTO } from "../validations/message.schemas";
 export class ChannelService {
   async createChannel(data: CreateChannelInput) {
     const evolutionInstanceName = `channel-${crypto.randomUUID()}`;
+
     const evolutionInstance = await evolutionService.createInstance(
       evolutionInstanceName,
     );
 
-    return channelRepository.create({
-      instanceId: data.instanceId,
-      type: data.type,
-      status: "CONNECTING",
-      externalId: evolutionInstance.instance.instanceId,
-      externalName: evolutionInstance.instance.instanceName,
-    });
+    try {
+      await evolutionService.setWebhook(
+        evolutionInstanceName,
+        `${process.env.API_URL}/webhooks/evolution`,
+      );
+
+      return channelRepository.create({
+        instanceId: data.instanceId,
+        type: data.type,
+        status: "CONNECTING",
+        externalId: evolutionInstance.instance.instanceId,
+        externalName: evolutionInstance.instance.instanceName,
+      });
+    } catch (error) {
+      await evolutionService.deleteInstance(evolutionInstanceName);
+
+      throw error;
+    }
   }
 
   async getQrCode(channelId: string) {

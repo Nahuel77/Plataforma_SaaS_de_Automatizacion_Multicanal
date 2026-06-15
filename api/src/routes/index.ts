@@ -15,10 +15,5 @@ router.use("/auth", authRoutes);
 router.use("/users", usersRoutes);
 router.use("/webhooks", webhooksRoutes);
 router.use("/channels", channelRoutes);
-// router.use("/connections");
-// router.use("/automations");
-// router.use("/conversations");
-// router.use("billing");
-// router.use("/workspaces");
 
 export default router;

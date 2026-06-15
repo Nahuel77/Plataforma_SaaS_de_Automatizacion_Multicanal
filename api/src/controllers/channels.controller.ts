@@ -4,7 +4,6 @@ import { createChannelSchema } from "../validations/channel.schemas";
 import { messageSchema } from "../validations/message.schemas";
 
 export async function createChannel(req: Request, res: Response) {
-  console.log(req.body);
   const parsed = createChannelSchema.safeParse(req.body);
 
   if (!parsed.success) {
