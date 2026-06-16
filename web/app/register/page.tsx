@@ -18,13 +18,13 @@ export default function register() {
   return (
     <>
       <Navbar />
-      <div className="grid grid-cols-[4fr_5fr] justify-center items-center border m-6 w-300 h-200 rounded-xl">
+      <div className="grid grid-cols-[4fr_5fr] justify-center items-center m-6 w-300 h-200 rounded-xl self-center">
         <div
-          className="flex flex-col justify-center items-center p-8 border h-max"
+          className="flex flex-col justify-center items-center p-8 border h-180 rounded-tl-2xl rounded-bl-2xl"
           style={{ background: "var(--card)" }}
         >
           <span
-            className="material-symbols-outlined bg-clip-text text-transparent p-6 m-6 border-3 rounded-full border-violet-500"
+            className="material-symbols-outlined bg-clip-text text-transparent p-6 m-6 border-3 rounded-full border-violet-500 animate-float"
             style={{
               backgroundImage: "var(--gradient-text)",
               fontSize: "6rem",
@@ -85,7 +85,7 @@ export default function register() {
           </div>
         </div>
 
-        <div className="flex justify-center items-center border p-5 h-max">
+        <div className="flex justify-center items-center border p-5 h-180 rounded-tr-2xl rounded-br-2xl">
           <form
             onSubmit={handleSubmit(onSubmit)}
             className="flex flex-col w-full p-6"
@@ -123,7 +123,7 @@ export default function register() {
               </span>
             </label>
             <button
-              className="inline-flex items-center justify-center rounded-xl px-6 py-3 font-medium text-white
+              className="inline-flex items-center justify-center rounded-md px-6 py-3 font-medium text-white
                 transition hover:opacity-90 cursor-pointer w-full"
               style={{
                 background: "var(--gradient-text)",
