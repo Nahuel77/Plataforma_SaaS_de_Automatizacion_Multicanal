@@ -72,7 +72,7 @@
   --background: #000612;
   --foreground: oklch(0.96 0.005 270);
 
-  --card: oklch(0.20 0.015 270);
+  --card: #091322;
   --card-foreground: oklch(0.96 0.005 270);
 
   --primary: #6735fb;

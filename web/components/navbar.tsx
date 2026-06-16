@@ -14,28 +14,28 @@ export function Navbar() {
         <nav className="hidden items-center gap-8 md:flex">
           <Link
             href="#features"
-            className="text-md text-muted-foreground transition-colors hover:text-foreground"
+            className="text-md text-muted-foreground transition-colors hover:text-foreground hover:text-primary"
           >
             Caracteristicas
           </Link>
 
           <Link
             href="#pricing"
-            className="text-md text-muted-foreground transition-colors hover:text-foreground"
+            className="text-md text-muted-foreground transition-colors hover:text-foreground hover:text-primary"
           >
             Precios
           </Link>
 
           <Link
             href="#faq"
-            className="text-md text-muted-foreground transition-colors hover:text-foreground"
+            className="text-md text-muted-foreground transition-colors hover:text-foreground hover:text-primary"
           >
             Documentacion
           </Link>
 
           <Link
             href="#blog"
-            className="text-md text-muted-foreground transition-colors hover:text-foreground"
+            className="text-md text-muted-foreground transition-colors hover:text-foreground hover:text-primary"
           >
             Blog
           </Link>
@@ -48,7 +48,7 @@ export function Navbar() {
         <div className="flex items-center gap-3">
           <Link
             href="/login"
-            className="rounded-xl px-4 py-2 text-md font-medium text-muted-foreground transition-colors hover:text-foreground"
+            className="rounded-xl px-4 py-2 text-md font-medium text-muted-foreground transition-colors hover:text-primary"
           >
             Iniciar sesión
           </Link>

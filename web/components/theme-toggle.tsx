@@ -27,7 +27,7 @@ export function ThemeToggle() {
       "
       aria-label="Cambiar tema"
     >
-      <span className="material-symbols-outlined text-xl">
+      <span className="material-symbols-outlined text-xl hover:text-primary">
         {isDark ? "light_mode" : "dark_mode"}
       </span>
     </button>
