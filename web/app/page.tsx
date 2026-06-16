@@ -1,65 +1,184 @@
-import Image from "next/image";
+import { Navbar } from "@/components/navbar";
+import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <>
+      <Navbar />
+
+      <main className="py-16 lg:py-24">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <div
+            className="
+              grid
+              grid-cols-1
+              xl:grid-cols-[1.15fr_0.85fr]
+              items-center
+              gap-12
+              xl:gap-20
+            "
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            {/* LEFT SIDE */}
+            <div className="max-w-[620px]">
+              <div
+                className="
+                  inline-flex
+                  items-center
+                  gap-2
+                  border
+                  border-violet-500/40
+                  rounded-xl
+                  px-4
+                  py-2
+                  mb-8
+                "
+                style={{
+                  background: "#060d1e",
+                  color: "#bec1ee",
+                }}
+              >
+                <span className="material-symbols-outlined text-violet-500 text-lg">
+                  stat_0
+                </span>
+
+                <span className="text-sm font-medium">
+                  Tu plataforma, tus canales, tus clientes
+                </span>
+              </div>
+
+              <h1 className="text-4xl md:text-5xl xl:text-5xl font-bold leading-tight">
+                Automatiza tus respuestas.
+              </h1>
+
+              <h1 className="text-4xl md:text-5xl xl:text-5xl font-bold leading-tight mb-8">
+                Conecta con tus{" "}
+                <span
+                  className="bg-clip-text text-transparent"
+                  style={{
+                    backgroundImage: "var(--gradient-text)",
+                  }}
+                >
+                  clientes.
+                </span>
+              </h1>
+
+              <p className="text-lg text-muted-foreground leading-relaxed max-w-xl mb-10">
+                Atiende a tus clientes incluso cuando no estás disponible.
+                Respuestas en WhatsApp e Instagram, gestiona turnos, envía
+                recordatorios y brinda información al instante desde una única
+                plataforma de forma automatica las 24hs. <br />
+                Menos tiempo respondiendo mensajes. Más tiempo para tu negocio.
+              </p>
+
+              <div className="flex flex-wrap gap-4">
+                <Link
+                  href="#"
+                  className="
+                    inline-flex
+                    items-center
+                    justify-center
+                    rounded-xl
+                    px-6
+                    py-3
+                    font-medium
+                    text-white
+                    transition
+                    hover:opacity-90
+                  "
+                  style={{
+                    background: "var(--gradient-text)",
+                  }}
+                >
+                  Comenzar gratis
+                </Link>
+
+                <Link
+                  href="#"
+                  className="
+                    inline-flex
+                    items-center
+                    justify-center
+                    rounded-xl
+                    border
+                    border-border
+                    px-6
+                    py-3
+                    font-medium
+                    transition
+                    hover:bg-white/5
+                  "
+                >
+                  Ver documentación
+                </Link>
+              </div>
+            </div>
+
+            {/* RIGHT SIDE */}
+            <div className="flex justify-center xl:justify-end">
+              <div
+                className="
+                  relative
+                  w-[280px]
+                  h-[460px]
+                  md:w-[320px]
+                  md:h-[520px]
+                  xl:w-[360px]
+                  xl:h-[580px]
+                  rounded-3xl
+                  border
+                  border-primary/50
+                  bg-card/10
+                  backdrop-blur-xl
+                  overflow-hidden
+                  animate-float
+                "
+              >
+                {/* Glow */}
+                <div className="absolute -left-24 top-44 h-48 w-48 rounded-full bg-primary/30 blur-3xl" />
+
+                {/* Top Bar */}
+                <div className="flex items-center gap-2 px-4 h-14 border-b border-primary/20">
+                  <div className="w-3 h-3 rounded-full bg-red-400" />
+                  <div className="w-3 h-3 rounded-full bg-yellow-400" />
+                  <div className="w-3 h-3 rounded-full bg-blue-400" />
+                </div>
+
+                <div className="flex h-[calc(100%-56px)]">
+                  {/* Sidebar */}
+                  <aside className="w-20 border-r border-primary/20 flex flex-col items-center py-6 gap-8">
+                    <div className="w-12 h-12 rounded-2xl bg-green-500 flex items-center justify-center text-white font-bold">
+                      W
+                    </div>
+
+                    <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-yellow-400 via-pink-500 to-purple-600 flex items-center justify-center text-white font-bold">
+                      I
+                    </div>
+                  </aside>
+
+                  {/* Chat Area */}
+                  <div className="flex-1 p-4 space-y-4">
+                    <div className="flex justify-end">
+                      <div className="w-40 h-14 rounded-2xl bg-primary/90" />
+                    </div>
+
+                    <div className="w-full h-12 rounded-xl bg-white/5" />
+
+                    <div className="w-full h-12 rounded-xl bg-white/5" />
+
+                    <div className="flex justify-start">
+                      <div className="w-48 h-16 rounded-2xl bg-primary/90" />
+                    </div>
+
+                    <div className="w-full h-12 rounded-xl bg-white/5" />
+
+                    <div className="w-3/4 h-8 rounded-xl bg-white/5" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </main>
-    </div>
+    </>
   );
 }
