@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { ThemeToggle } from "./theme-toggle";
 
 const items = [
   {
@@ -35,12 +36,13 @@ export function Sidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="flex h-screen w-64 flex-col border-r border-white/10 bg-[#050b1a]">
+    <aside className="flex h-screen w-64 flex-col border-r border-white/10 bg-secondary">
       {/* Logo */}
-      <div className="p-6">
-        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-violet-600">
+      <div className=" flex p-6">
+        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-violet-600 mr-6">
           <span className="material-symbols-outlined text-white">forum</span>
         </div>
+        <ThemeToggle />
       </div>
 
       {/* Navegación */}
@@ -57,8 +59,8 @@ export function Sidebar() {
                 transition-all duration-200
                 ${
                   active
-                    ? "bg-violet-600/20 text-violet-400"
-                    : "text-gray-300 hover:bg-white/5 hover:text-white"
+                    ? "bg-violet-600/20 text-primary"
+                    : "text-muted-foreground hover:bg-muted hover:text-primary"
                 }
               `}
             >
