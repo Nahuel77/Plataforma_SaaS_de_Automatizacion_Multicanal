@@ -1,6 +1,8 @@
 "use client";
 import { Navbar } from "@/components/navbar";
+import { registerUser } from "@/lib/api/auth";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 
 type RegisterForm = {
@@ -10,10 +12,28 @@ type RegisterForm = {
 };
 
 export default function register() {
-  const { register, handleSubmit } = useForm<RegisterForm>();
+  const router = useRouter();
+  const {
+    register,
+    handleSubmit,
+    formState: { isSubmitting },
+  } = useForm<RegisterForm>();
 
-  function onSubmit(data: RegisterForm) {
-    console.log(data);
+  async function onSubmit(data: RegisterForm) {
+    try {
+      const response = await registerUser(
+        data.nombre,
+        data.email,
+        data.password,
+      );
+
+      console.log(response);
+
+      router.push("/login");
+    } catch (error) {
+      console.error(error);
+      alert("Error al registrar usuario");
+    }
   }
   return (
     <>

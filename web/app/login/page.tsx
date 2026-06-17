@@ -1,7 +1,9 @@
 "use client";
 
 import { Navbar } from "@/components/navbar";
+import { loginUser } from "@/lib/api/auth";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 
 type LoginForm = {
@@ -10,10 +12,25 @@ type LoginForm = {
 };
 
 export default function LoginPage() {
-  const { register, handleSubmit } = useForm<LoginForm>();
+  const router = useRouter();
 
-  function onSubmit(data: LoginForm) {
-    console.log(data);
+  const {
+    register,
+    handleSubmit,
+    formState: { isSubmitting },
+  } = useForm<LoginForm>();
+
+  async function onSubmit(data: LoginForm) {
+    try {
+      const response = await loginUser(data.email, data.password);
+
+      localStorage.setItem("token", response.token);
+
+      router.push("/dashboard");
+    } catch (error) {
+      console.error(error);
+      alert("Credenciales inválidas");
+    }
   }
 
   return (

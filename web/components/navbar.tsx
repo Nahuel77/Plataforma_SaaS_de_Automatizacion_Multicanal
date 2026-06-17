@@ -41,11 +41,8 @@ export function Navbar() {
           </Link>
         </nav>
 
-        {/* Theme */}
-        <ThemeToggle />
-
         {/* Actions */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-8">
           <Link
             href="/login"
             className="rounded-xl px-4 py-2 text-md font-medium text-muted-foreground transition-colors hover:text-primary"
@@ -62,6 +59,9 @@ export function Navbar() {
           >
             Comenzar
           </Link>
+
+          {/* Theme */}
+          <ThemeToggle />
         </div>
       </div>
     </header>
