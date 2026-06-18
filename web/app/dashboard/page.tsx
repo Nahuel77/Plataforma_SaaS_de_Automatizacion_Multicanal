@@ -1,11 +1,11 @@
-import { Navbar } from "@/components/navbar";
+import Instance from "@/components/instance";
 import { Sidebar } from "@/components/sidebar";
 
 export default function DashboardPage() {
   return (
     <main className="flex min-h-screen">
       <Sidebar />
-      <section className="flex-1 p-8 h-max">
+      <section className="flex-1 ml-64 p-8 h-max">
         <div className="flex flex-row justify-between">
           <div>
             <h2 className="text-5xl my-3">¡Bienvenido, usuario!{} 👋</h2>
@@ -32,15 +32,9 @@ export default function DashboardPage() {
         <div className="my-8">
           <h3 className="text-3xl">Tus instancias</h3>
           <div className="grid grid-cols-3 gap-4 w-full">
-            <div className="flex border-4 border-secondary-border bg-secondary justify-center items-center my-3 w-full h-80 rounded">
-              <span>Instancia ejemplo</span>
-            </div>
-            <div className="flex border-4 border-secondary-border bg-secondary justify-center items-center my-3 w-full h-80 rounded">
-              <span>Instancia ejemplo</span>
-            </div>
-            <div className="flex border-4 border-secondary-border bg-secondary justify-center items-center my-3 w-full h-80 rounded">
-              <span>Instancia ejemplo</span>
-            </div>
+            <Instance />
+            <Instance />
+            <Instance />
           </div>
           <div
             className="flex flex-col border-4 bg-secondary border-dashed rounded-xl border-secondary-border
