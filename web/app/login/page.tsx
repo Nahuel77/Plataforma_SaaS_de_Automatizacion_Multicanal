@@ -1,8 +1,7 @@
 "use client";
 
 import { Navbar } from "@/components/navbar";
-import { loginUser } from "@/lib/api/auth";
-import { useAuth } from "@/lib/hooks/use-auth";
+import { useAuth } from "@/contexts/auth-context";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
@@ -14,6 +13,7 @@ type LoginForm = {
 
 export default function LoginPage() {
   const router = useRouter();
+
   const { login } = useAuth();
 
   const {
@@ -24,20 +24,19 @@ export default function LoginPage() {
 
   async function onSubmit(data: LoginForm) {
     try {
-      const response = await loginUser(data.email, data.password);
-
-      login(response.token, response.user);
+      await login(data.email, data.password);
 
       router.push("/dashboard");
     } catch (error) {
       console.error(error);
-      alert("Credenciales inválidas");
+      alert("Email o contraseña incorrectos");
     }
   }
 
   return (
     <>
       <Navbar />
+
       <div className="m-6 border p-6 rounded-xl bg-card w-200 self-center">
         <h3 className="text-4xl md:text-5xl xl:text-5xl font-bold leading-tight my-3">
           Iniciar sesión
@@ -45,25 +44,33 @@ export default function LoginPage() {
 
         <span className="text-ring">Accede a tu cuenta para continuar</span>
 
-        <form className="flex flex-col" onSubmit={handleSubmit(onSubmit)}>
+        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col">
           <span className="mt-4">Email</span>
 
           <input
             className="my-3 border p-3 rounded-md bg-background"
-            {...register("email")}
+            {...register("email", {
+              required: true,
+            })}
             placeholder="Email"
+            type="email"
           />
 
           <span className="mt-4">Contraseña</span>
 
           <input
             className="my-3 border p-3 rounded-md bg-background"
-            {...register("password")}
+            {...register("password", {
+              required: true,
+            })}
             type="password"
             placeholder="Password"
           />
 
-          <Link className="flex justify-end my-3 text-primary" href="/">
+          <Link
+            className="flex justify-end my-3 text-primary"
+            href="/forgot-password"
+          >
             ¿Olvidaste tu contraseña?
           </Link>
 

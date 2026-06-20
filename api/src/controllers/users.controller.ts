@@ -2,10 +2,8 @@ import { Request, Response } from "express";
 import { userService } from "../services/users.service";
 // import { updateUserSchema } from "../validations/users.schemas";
 
-export async function getUserInfo(req: Request, res: Response) {
-  const result = await userService.getUserInfo(req.user?.userId);
-
-  return res.json(result);
+export async function getCurrentUser(req: Request, res: Response) {
+  return res.json(req.user);
 }
 
 //Sin service aun

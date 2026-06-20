@@ -2,12 +2,8 @@ import express from "express";
 import routes from "./routes";
 import cors from "cors";
 
+const morgan = require("morgan");
 const app = express();
-
-app.use((req, _res, next) => {
-  console.log("REQUEST:", req.method, req.url);
-  next();
-});
 
 app.use(
   cors({
@@ -17,6 +13,8 @@ app.use(
 );
 
 app.use(express.json());
+
+app.use(morgan("dev"));
 
 app.use(routes);
 

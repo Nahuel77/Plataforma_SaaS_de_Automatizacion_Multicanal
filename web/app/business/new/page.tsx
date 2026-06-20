@@ -33,8 +33,6 @@ export default function NewInstance() {
         data.horario,
       );
 
-      console.log("creado (mock)");
-
       router.push("/dashboard");
     } catch (error) {
       console.error(error);

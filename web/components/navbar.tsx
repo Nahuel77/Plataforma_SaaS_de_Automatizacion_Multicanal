@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { useAuth } from "@/lib/hooks/use-auth";
+import { useAuth } from "@/contexts/auth-context";
 
 export function Navbar() {
   const { user, logout } = useAuth();
