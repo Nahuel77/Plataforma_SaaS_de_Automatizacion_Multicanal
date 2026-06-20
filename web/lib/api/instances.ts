@@ -5,12 +5,14 @@ export async function getInstances() {
 }
 
 export async function createInstance(
-  name: string,
-  category: string,
-  region: string,
+  estName: string,
+  desc: string,
+  ciudad: string,
+  direccion: string,
+  horario: string,
 ) {
   return apiFetch("/instances", {
     method: "POST",
-    body: JSON.stringify({ name, category, region }),
+    body: JSON.stringify({ estName, desc, ciudad, direccion, horario }),
   });
 }

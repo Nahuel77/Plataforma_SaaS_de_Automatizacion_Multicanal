@@ -19,15 +19,33 @@ enum ChannelType {
 
 model User {
   id        String @id @default(uuid())
+
   email     String @unique
+  name      String
   password  String
-  mainPhone String
 
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt
   deletedAt DateTime?
 
-  instances Instance[]
+  businesses Business[]
+}
+
+model Business {
+  id          String @id @default(uuid())
+
+  name        String
+  description String?
+  city        String
+  address     String
+  businessHour String
+
+  userId       String
+  user         User @relation(fields: [userId], references: [id])
+
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  deletedAt    DateTime?
 }
 
 model Instance {
@@ -38,9 +56,6 @@ model Instance {
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
-
-  userId String
-  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   channels Channel[]
 }

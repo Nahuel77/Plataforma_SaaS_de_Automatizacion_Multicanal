@@ -1,5 +1,6 @@
-import Instance from "@/components/instance";
+import Establecimiento from "@/components/establecimiento";
 import { Sidebar } from "@/components/sidebar";
+import Link from "next/link";
 
 export default function DashboardPage() {
   return (
@@ -10,10 +11,11 @@ export default function DashboardPage() {
           <div>
             <h2 className="text-5xl my-3">¡Bienvenido, usuario!{} 👋</h2>
             <span className="text-third my-3">
-              Administra tus instancias y canales desde un solo lugar.
+              Administra tus comercios y canales desde un solo lugar.
             </span>
           </div>
-          <button
+          <Link
+            href="/instances/new"
             className="flex items-center text-xl justify-center rounded-md px-6 py-3 font-medium text-white
                 transition hover:opacity-90 cursor-pointer"
             style={{
@@ -26,15 +28,15 @@ export default function DashboardPage() {
             >
               add_2
             </span>
-            Nueva Instancia
-          </button>
+            Nuevo establecimiento
+          </Link>
         </div>
         <div className="my-8">
-          <h3 className="text-3xl">Tus instancias</h3>
+          <h3 className="text-3xl">Tus establecimientos</h3>
           <div className="grid grid-cols-3 gap-4 w-full">
-            <Instance />
-            <Instance />
-            <Instance />
+            <Establecimiento />
+            <Establecimiento />
+            <Establecimiento />
           </div>
           <div
             className="flex flex-col border-4 bg-secondary border-dashed rounded-xl border-secondary-border
@@ -47,7 +49,7 @@ export default function DashboardPage() {
               add_2
             </span>
             <span className="m-3 text-primary text-xl">
-              Crear nueva instancia
+              Crear nuevo establecimiento
             </span>
             <span className="m-3 text-third">Comienza en minutos</span>
           </div>
