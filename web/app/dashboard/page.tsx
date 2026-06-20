@@ -17,7 +17,10 @@ export default async function DashboardPage() {
     throw new Error("Usuario no autenticado.");
   }
 
-  const response = await fetch("http://localhost:3001/api/business", {
+  const response = await fetch(`${process.env.API_URL}/business/get`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
     cache: "no-store",
   });
 

@@ -15,20 +15,28 @@ export function authMiddleware(
       });
     }
 
-    const [scheme, token] = authHeader.split(" ");
-
-    if (scheme !== "Bearer" || !token) {
+    if (!authHeader.startsWith("Bearer ")) {
       return res.status(401).json({
         message: "Invalid token format",
       });
     }
 
+    const token = authHeader.replace("Bearer ", "");
+
+    if (!token) {
+      return res.status(401).json({
+        message: "Token missing",
+      });
+    }
+
     const payload = jwtService.verifyToken(token);
 
-    req.user = payload as any;
+    req.user = {
+      id: payload.userId,
+    };
 
     next();
-  } catch {
+  } catch (error) {
     return res.status(401).json({
       message: "Invalid token",
     });

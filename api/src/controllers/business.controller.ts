@@ -1,9 +1,40 @@
 import { Request, Response } from "express";
+import { businessService } from "../services/business.service";
 
 export async function getBusiness(req: Request, res: Response) {
-  return res.json(201);
+  try {
+    const userId = req.user.id;
+
+    const businesses = await businessService.getManyByUserId(userId);
+
+    return res.status(200).json(businesses);
+  } catch (error) {
+    console.error(error);
+
+    return res.status(500).json({
+      message: "Internal server error",
+    });
+  }
 }
 
 export async function createBusiness(req: Request, res: Response) {
-  return res.json(201);
+  try {
+    const userId = req.user.id;
+    console.log("USER ID CONTROLLER:", req.user);
+    if (!userId) {
+      return res.status(401).json({
+        message: "User not authenticated",
+      });
+    }
+
+    const business = await businessService.create(userId, req.body);
+
+    return res.status(201).json(business);
+  } catch (error) {
+    console.error(error);
+
+    return res.status(400).json({
+      message: "Failed to create business",
+    });
+  }
 }
