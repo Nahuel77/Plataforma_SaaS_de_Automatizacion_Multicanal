@@ -24,9 +24,7 @@ export default function LoginPage() {
 
   async function onSubmit(data: LoginForm) {
     try {
-      console.log("ANTES LOGIN");
       await login(data.email, data.password);
-      console.log("DESPUÉS LOGIN");
       router.push("/dashboard");
     } catch (error) {
       console.error(error);

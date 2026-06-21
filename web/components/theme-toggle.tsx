@@ -18,14 +18,22 @@ export function ThemeToggle() {
   const isDark = theme === "dark";
 
   return (
-    <button
+    <div
+      className="flex items-center justify-between rounded-lg px-3 py-2 hover:bg-white/5 cursor-pointer"
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="flex h-10 w-10 items-center justify-center transition-colors cursor-pointer"
-      aria-label="Cambiar tema"
     >
-      <span className="material-symbols-outlined text-xl hover:text-primary">
-        {isDark ? "light_mode" : "dark_mode"}
+      <span className="flex items-center gap-3 text-sm">
+        <span className="material-symbols-outlined text-[20px]">routine</span>
+        Tema
       </span>
-    </button>
+      <div
+        className="flex h-10 w-10 items-center justify-end transition-colors cursor-pointer ml-4"
+        aria-label="Cambiar tema"
+      >
+        <span className="material-symbols-outlined text-xl hover:text-primary">
+          {isDark ? "dark_mode" : "light_mode"}
+        </span>
+      </div>
+    </div>
   );
 }

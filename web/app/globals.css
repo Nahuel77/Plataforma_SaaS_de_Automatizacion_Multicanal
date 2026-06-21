@@ -27,6 +27,13 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
+  --color-cardbg-one: var(--cardbg-one);
+  --color-cardtx-one: var(--cardtx-one);
+  --color-cardbg-two: var(--cardbg-two);
+  --color-cardtx-two: var(--cardtx-two);
+  --color-cardbg-three: var(--cardbg-three);
+  --color-cardtx-three: var(--cardtx-three);
+
   --radius: var(--radius);
 
   --font-sans: var(--font-roboto);
@@ -35,16 +42,16 @@
 /* LIGHT THEME */
 
 :root {
-  --background: oklch(0.99 0.005 270);
+  --background: oklch(86.48% 0.03229 255.651);
   --foreground: oklch(0.18 0.01 270);
 
-  --card: oklch(1 0 0);
+  --card: oklch(83.796% 0.0498 275.137);
   --card-foreground: oklch(0.18 0.01 270);
 
   --primary: #6735fb;
   --primary-foreground: #f8f8f8;
 
-  --secondary: oklch(86.626% 0.03254 274.077);
+  --secondary: oklch(84.558% 0.05819 275.374);
   --secondary-foreground: oklch(0.18 0.01 270);
   --secondary-border: #97b2f2;
 
@@ -53,9 +60,16 @@
   --muted: oklch(0.96 0.01 270);
   --muted-foreground: #010106;
 
-  --border: oklch(0.90 0.01 270);
+  --border: oklch(74.686% 0.11159 266.162);
   --input: oklch(0.90 0.01 270);
   --ring: oklch(0.58 0.23 280);
+
+  --cardbg-one: #e4c3ea;
+  --cardbg-two: #aebef1;
+  --cardbg-three: #afece8;
+  --cardtx-one: #d16dfc;
+  --cardtx-two: #5490fe;
+  --cardtx-three: #09ee91;
 
   --radius: 1rem;
 
@@ -78,7 +92,7 @@
   --background: #000612;
   --foreground: oklch(0.96 0.005 270);
 
-  --card: #091322;
+  --card: #060d1b;
   --card-foreground: oklch(0.96 0.005 270);
 
   --primary: #6735fb;
@@ -96,6 +110,13 @@
   --border: oklch(0.30 0.01 270);
   --input: oklch(0.30 0.01 270);
   --ring: oklch(0.70 0.20 280);
+
+  --cardbg-one: #161033;
+  --cardbg-two: #0c1e52;
+  --cardbg-three: #052220;
+  --cardtx-one: #d16dfc;
+  --cardtx-two: #5490fe;
+  --cardtx-three: #09ee91;
 }
 
 @layer base {

@@ -42,7 +42,7 @@ export default async function DashboardPage() {
 
           <Link
             href="/business/new"
-            className="flex items-center text-xl justify-center rounded-md px-6 py-3 font-medium text-white transition hover:opacity-90 cursor-pointer"
+            className="flex self-end mt-5 mr-15 items-center text-xl justify-center rounded-md px-6 h-20 font-medium text-white transition hover:opacity-90 cursor-pointer"
             style={{
               background: "var(--gradient-text)",
             }}

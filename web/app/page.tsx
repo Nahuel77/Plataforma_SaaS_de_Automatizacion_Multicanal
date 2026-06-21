@@ -31,11 +31,9 @@ export default function Home() {
                   px-4
                   py-2
                   mb-8
+                  bg-card
+                  text-third
                 "
-                style={{
-                  background: "#060d1e",
-                  color: "#bec1ee",
-                }}
               >
                 <span className="material-symbols-outlined text-violet-500 text-lg">
                   stat_0
@@ -72,64 +70,65 @@ export default function Home() {
 
               <div className="flex my-10">
                 <div
-                  className="flex flex-col justify-evenly items-center border w-40 h-40 mr-6 rounded-xl border-violet-500/40"
-                  style={{
-                    background: "#060d1e",
-                    color: "#bec1ee",
-                  }}
+                  className="flex
+                  flex-col justify-evenly
+                  items-center border
+                  w-40 h-40 mr-6 rounded-xl
+                  border-violet-500/40 bg-card
+                  text-third"
                 >
                   <span
-                    className="material-symbols-outlined p-3 rounded-xl text-xl"
-                    style={{
-                      background: "#161033",
-                      color: "#d16dfc",
-                    }}
+                    className="
+                  material-symbols-outlined
+                  p-3 rounded-xl text-xl
+                  bg-cardbg-one text-cardtx-one"
                   >
                     admin_panel_settings
                   </span>
-                  <h3 className="text-white text-md">Instancia dedicada</h3>
+                  <h3 className="text-foreground text-md">
+                    Instancia dedicada
+                  </h3>
                   <span className="text-sm mx-2">
                     Aisla y administra tu propio entorno.
                   </span>
                 </div>
                 <div
-                  className="flex flex-col justify-evenly items-center border w-40 h-40 mr-6 rounded-xl border-violet-500/40"
-                  style={{
-                    background: "#060d1e",
-                    color: "#bec1ee",
-                  }}
+                  className="flex
+                  flex-col justify-evenly
+                  items-center
+                  border w-40 h-40
+                  mr-6 rounded-xl
+                  border-violet-500/40
+                  bg-card text-third
+                  "
                 >
                   <span
-                    className="material-symbols-outlined p-3 rounded-xl text-xl"
-                    style={{
-                      background: "#0c1e52",
-                      color: "#5490fe",
-                    }}
+                    className="material-symbols-outlined
+                    p-3 rounded-xl
+                    text-xl bg-cardbg-two
+                    text-cardtx-two"
                   >
                     sms
                   </span>
-                  <h3 className="text-white text-md">Canales Ilimitados</h3>
+                  <h3 className="text-foreground text-md">
+                    Canales Ilimitados
+                  </h3>
                   <span className="text-sm mx-2">
                     Abre todos los canales que necesites.
                   </span>
                 </div>
                 <div
-                  className="flex flex-col justify-evenly items-center border w-40 h-40 mr-6 rounded-xl border-violet-500/40"
-                  style={{
-                    background: "#060d1e",
-                    color: "#bec1ee",
-                  }}
+                  className="flex flex-col justify-evenly
+                items-center border w-40 h-40 mr-6 rounded-xl
+                border-violet-500/40 bg-card text-third"
                 >
                   <span
-                    className="material-symbols-outlined p-3 rounded-xl text-xl"
-                    style={{
-                      background: "#052220",
-                      color: "#09ee91",
-                    }}
+                    className="material-symbols-outlined p-3 rounded-xl
+                  text-xl bg-cardbg-three text-cardtx-three"
                   >
                     bolt
                   </span>
-                  <h3 className="text-white text-md">Facil y rapido</h3>
+                  <h3 className="text-foreground text-md">Facil y rapido</h3>
                   <span className="text-sm mx-2">
                     En minutos, listo para usar.
                   </span>
