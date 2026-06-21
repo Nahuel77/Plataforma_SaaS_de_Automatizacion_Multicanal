@@ -25,6 +25,7 @@ export default async function DashboardPage() {
   });
 
   const businesses: Business[] = response.ok ? await response.json() : [];
+  console.log("businesses: ", businesses);
 
   return (
     <main className="flex min-h-screen">
@@ -41,7 +42,7 @@ export default async function DashboardPage() {
           </div>
 
           <Link
-            href="/business/new"
+            href="/establishments/new"
             className="flex self-end mt-5 mr-15 items-center text-xl justify-center rounded-md px-6 h-20 font-medium text-white transition hover:opacity-90 cursor-pointer"
             style={{
               background: "var(--gradient-text)",

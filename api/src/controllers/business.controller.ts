@@ -38,3 +38,23 @@ export async function createBusiness(req: Request, res: Response) {
     });
   }
 }
+
+export async function getBusinessById(req: Request, res: Response) {
+  try {
+    const { id } = req.params;
+
+    if (!id || Array.isArray(id)) {
+      return res.status(400).json({ message: "Invalid id" });
+    }
+
+    const business = await businessService.getById(id);
+
+    if (!business) {
+      return res.status(404).json({ message: "Business not found" });
+    }
+
+    return res.json(business);
+  } catch (error) {
+    return res.status(500).json({ message: "Server error" });
+  }
+}
