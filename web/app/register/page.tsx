@@ -1,40 +1,66 @@
 "use client";
+
 import { Navbar } from "@/components/navbar";
-import { registerUser } from "@/lib/api/auth";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
+import { useState } from "react";
 
 type RegisterForm = {
   nombre: string;
   email: string;
   password: string;
+  repeatPassword: string;
 };
 
-export default function register() {
+export default function RegisterPage() {
   const router = useRouter();
+
   const {
     register,
     handleSubmit,
+    watch,
     formState: { isSubmitting },
   } = useForm<RegisterForm>();
 
+  const [error, setError] = useState<string | null>(null);
+
+  const password = watch("password");
+  const repeatPassword = watch("repeatPassword");
+
   async function onSubmit(data: RegisterForm) {
+    setError(null);
+
+    if (data.password !== data.repeatPassword) {
+      setError("Las contraseñas no coinciden");
+      return;
+    }
+
     try {
-      const response = await registerUser(
-        data.nombre,
-        data.email,
-        data.password,
-      );
+      const response = await fetch("/api/auth/register", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name: data.nombre,
+          email: data.email,
+          password: data.password,
+        }),
+      });
 
-      console.log(response);
+      if (!response.ok) {
+        const err = await response.json();
+        throw new Error(err.message || "Error en registro");
+      }
 
-      router.push("/login");
-    } catch (error) {
-      console.error(error);
-      alert("Error al registrar usuario");
+      router.push("/dashboard");
+      router.refresh();
+    } catch (err: any) {
+      setError(err.message);
     }
   }
+
   return (
     <>
       <Navbar />
@@ -107,50 +133,55 @@ export default function register() {
 
         <div className="flex justify-center items-center border p-5 h-180 rounded-tr-2xl rounded-br-2xl">
           <form
-            onSubmit={handleSubmit(onSubmit)}
             className="flex flex-col w-full p-6"
+            onSubmit={handleSubmit(onSubmit)}
           >
             <span className="mt-4">Nombre completo</span>
             <input
               className="my-3 border p-3 rounded-md"
               style={{ background: "var(--card)" }}
-              {...register("nombre")}
+              {...register("nombre", { required: true })}
               placeholder="Nombre"
             />
+
             <span className="mt-4">Email</span>
             <input
               className="my-3 border p-3 rounded-md"
               style={{ background: "var(--card)" }}
-              {...register("email")}
+              {...register("email", { required: true })}
               placeholder="Email"
             />
+
             <span className="mt-4">Contraseña</span>
             <input
               className="my-3 border p-3 rounded-md"
               style={{ background: "var(--card)" }}
-              {...register("password")}
+              {...register("password", { required: true })}
               type="password"
               placeholder="Password"
             />
-            <label className="flex items-center gap-2">
-              <input
-                type="checkbox"
-                className="w-4 h-4 accent-blue-500 my-6 border cursor-pointer"
-                style={{ background: "var(--card)" }}
-              />
-              <span>
-                Acepto los Términos y Condiciones y la Politica de privacidad
-              </span>
-            </label>
+
+            <span className="mt-4">Repetir contraseña</span>
+            <input
+              className="my-3 border p-3 rounded-md"
+              style={{ background: "var(--card)" }}
+              {...register("repeatPassword", { required: true })}
+              type="password"
+              placeholder="Repite password"
+            />
+
+            {error && <p className="text-red-500 my-2">{error}</p>}
+
             <button
               className="inline-flex items-center justify-center rounded-md px-6 py-3 font-medium text-white
-                transition hover:opacity-90 cursor-pointer w-full"
+                transition hover:opacity-90 cursor-pointer w-full mt-4"
               style={{
                 background: "var(--gradient-text)",
               }}
               type="submit"
+              disabled={isSubmitting}
             >
-              Entrar
+              {isSubmitting ? "Creando..." : "Crear cuenta"}
             </button>
           </form>
         </div>
