@@ -70,7 +70,7 @@ export default async function DashboardPage() {
           {businesses.length === 0 && (
             <div
               className="flex flex-col border-4 bg-secondary border-dashed rounded-xl border-secondary-border
-              justify-center items-center my-3 p-6"
+              justify-center items-center my-3 p-6 hover:border-primary cursor-pointer"
             >
               <span
                 className="material-symbols-outlined text-primary m-3"
