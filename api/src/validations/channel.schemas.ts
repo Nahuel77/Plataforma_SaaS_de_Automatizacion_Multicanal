@@ -1,7 +1,6 @@
 import { z } from "zod";
 
 export const createChannelSchema = z.object({
-  instanceId: z.uuid(),
   type: z.enum(["WHATSAPP", "INSTAGRAM"]),
 });
 

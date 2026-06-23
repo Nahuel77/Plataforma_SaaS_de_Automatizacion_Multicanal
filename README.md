@@ -53,3 +53,20 @@ El sistema debe permitir:
 
 - En el sistema SaaS y no en el servicio de Evolution, Instance es el negocio al que se da servicio. Un cliente puede tener varias instancias, por ejemplo una barberia, un almacen, una farmacia, etc. Todos negocios asociados a un solo cliente y separados por instancias. Channel en cambio es el tipo de canal automatizado dentro de estas instancias. Para esta SaaS solo whatsapp y instagram en principio.
 - Para el servicio Evolution, en cambio, Instance es el canal.
+
+# 4. Relaciones de la DB
+
+User
+└── Business
+----└── Channel
+--------├── type = WHATSAPP
+--------│----└── WhatsAppInstance
+--------│---------├── name
+--------│---------├── accessToken
+--------│---------└── status
+--------│
+--------└── type = INSTAGRAM
+-------------└── InstagramInstance
+------------------├── instagramAccountId
+------------------├── pageId
+------------------└── accessToken

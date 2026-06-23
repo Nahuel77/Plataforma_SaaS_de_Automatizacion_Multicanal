@@ -1,12 +1,10 @@
 import { prisma } from "../config/prisma";
-import { Channel } from "@prisma/client";
+import { Channel, ChannelType } from "@prisma/client";
 
 export interface CreateChannelData {
-  instanceId: string;
-  type: "WHATSAPP" | "INSTAGRAM";
+  businessId: string;
+  type: ChannelType;
   status: string;
-  externalId?: string | null;
-  externalName?: string | null;
 }
 
 export class ChannelRepository {
@@ -18,13 +16,27 @@ export class ChannelRepository {
 
   async findById(id: string) {
     return prisma.channel.findUnique({
-      where: {
-        id,
+      where: { id },
+      include: {
+        whatsappInstance: true,
+        instagramInstance: true,
       },
     });
   }
 
-  async update(id: string, data: Partial<Channel>) {
+  async findByBusinessId(businessId: string) {
+    return prisma.channel.findMany({
+      where: { businessId },
+    });
+  }
+
+  async update(
+    id: string,
+    data: Partial<{
+      type: ChannelType;
+      status: string;
+    }>,
+  ) {
     return prisma.channel.update({
       where: { id },
       data,
