@@ -1,7 +1,7 @@
-import { cookies } from "next/headers";
 import Establecimiento from "@/components/establecimiento";
 import { Sidebar } from "@/components/sidebar";
 import Link from "next/link";
+import { headers } from "next/headers";
 
 type Business = {
   id: string;
@@ -11,18 +11,17 @@ type Business = {
 };
 
 export default async function DashboardPage() {
-  const token = (await cookies()).get("token")?.value;
+  const h = await headers();
 
-  if (!token) {
-    throw new Error("Usuario no autenticado.");
-  }
-
-  const response = await fetch(`${process.env.API_URL}/business/`, {
-    headers: {
-      Authorization: `Bearer ${token}`,
+  const response = await fetch(
+    `${process.env.NEXT_PUBLIC_API_URL}/api/business`,
+    {
+      headers: {
+        cookie: h.get("cookie") ?? "",
+      },
+      cache: "no-store",
     },
-    cache: "no-store",
-  });
+  );
 
   const businesses: Business[] = response.ok ? await response.json() : [];
 
