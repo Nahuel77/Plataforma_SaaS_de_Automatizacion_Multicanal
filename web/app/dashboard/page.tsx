@@ -17,7 +17,7 @@ export default async function DashboardPage() {
     throw new Error("Usuario no autenticado.");
   }
 
-  const response = await fetch(`${process.env.API_URL}/business/get`, {
+  const response = await fetch(`${process.env.API_URL}/business/`, {
     headers: {
       Authorization: `Bearer ${token}`,
     },
@@ -25,7 +25,6 @@ export default async function DashboardPage() {
   });
 
   const businesses: Business[] = response.ok ? await response.json() : [];
-  console.log("businesses: ", businesses);
 
   return (
     <main className="flex min-h-screen">

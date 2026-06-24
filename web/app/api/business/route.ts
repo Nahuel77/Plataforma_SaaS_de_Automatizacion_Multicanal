@@ -11,7 +11,7 @@ export async function GET() {
     return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
   }
 
-  const response = await fetch(`${API_URL}/business/get`, {
+  const response = await fetch(`${API_URL}/business/`, {
     headers: {
       Authorization: `Bearer ${token}`,
     },
@@ -35,7 +35,7 @@ export async function POST(req: NextRequest) {
 
   const body = await req.json();
 
-  const response = await fetch(`${API_URL}/business/create`, {
+  const response = await fetch(`${API_URL}/business/`, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${token}`,

@@ -1,0 +1,7 @@
+export enum InstagramInstanceStatus {
+  CREATED = "CREATED",
+  CONNECTING = "CONNECTING",
+  CONNECTED = "CONNECTED",
+  DISCONNECTED = "DISCONNECTED",
+  ERROR = "ERROR",
+}

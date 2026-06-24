@@ -2,6 +2,7 @@ import { channelRepository } from "../../repositories/channel.repository";
 import { CreateChannelInput } from "../../validations/channel.schemas";
 import { instagramProviderService } from "../providers/instagram/instagram.provider.service";
 import { whatsappProviderService } from "../providers/whatsapp/whatsapp.provider.service";
+import { ChannelStatus } from "@prisma/client";
 
 export class ChannelService {
   async createChannel(data: CreateChannelInput, businessId: string) {
@@ -9,7 +10,7 @@ export class ChannelService {
     const channel = await channelRepository.create({
       businessId,
       type: data.type,
-      status: "CREATING",
+      status: ChannelStatus.CREATING,
     });
 
     try {
@@ -18,7 +19,7 @@ export class ChannelService {
           const result = await whatsappProviderService.create(channel.id);
 
           await channelRepository.update(channel.id, {
-            status: "ACTIVE",
+            status: ChannelStatus.ACTIVE,
           });
 
           return result;
@@ -28,7 +29,7 @@ export class ChannelService {
           const result = await instagramProviderService.create(channel.id);
 
           await channelRepository.update(channel.id, {
-            status: "ACTIVE",
+            status: ChannelStatus.ACTIVE,
           });
 
           return result;
@@ -39,7 +40,7 @@ export class ChannelService {
       }
     } catch (error) {
       await channelRepository.update(channel.id, {
-        status: "ERROR",
+        status: ChannelStatus.ERROR,
       });
 
       throw error;
@@ -65,6 +66,87 @@ export class ChannelService {
 
     return { success: true };
   }
+
+  async getQrCode(channelId: string) {
+    const channel = await channelRepository.findById(channelId);
+
+    if (!channel) {
+      throw new Error("Channel not found");
+    }
+
+    switch (channel.type) {
+      case "WHATSAPP":
+        return whatsappProviderService.getQrCode(channelId);
+
+      case "INSTAGRAM":
+        throw new Error("Instagram QR is not supported");
+
+      default:
+        throw new Error("Unsupported channel type");
+    }
+  }
+
+  async getStatus(channelId: string) {
+    const channel = await channelRepository.findById(channelId);
+
+    if (!channel) {
+      throw new Error("Channel not found");
+    }
+
+    switch (channel.type) {
+      case "WHATSAPP":
+        return whatsappProviderService.getStatus(channelId);
+
+      case "INSTAGRAM":
+        throw new Error("Instagram provider not implemented");
+        // return instagramProviderService.getStatus(channelId);
+        return;
+      default:
+        throw new Error("Unsupported channel type");
+    }
+  }
+
+  // async sendMessage(channelId: string, data: messageDTO) {
+  //   const channel = await channelRepository.findById(channelId);
+
+  //   if (!channel) {
+  //     throw new Error("Channel not found");
+  //   }
+
+  //   switch (channel.type) {
+  //     case "WHATSAPP":
+  //       return whatsappProviderService.sendMessage(
+  //         channelId,
+  //         data.to,
+  //         data.message,
+  //       );
+
+  //     case "INSTAGRAM":
+  //       return instagramProviderService.sendMessage(channelId, data);
+
+  //     default:
+  //       throw new Error("Unsupported channel type");
+  //   }
+  // }
+
+  // async disconnect(channelId: string) {
+  //   const channel = await channelRepository.findById(channelId);
+
+  //   if (!channel) {
+  //     throw new Error("Channel not found");
+  //   }
+
+  //   switch (channel.type) {
+  //     case "WHATSAPP":
+  //       return whatsappProviderService.disconnect(channelId);
+
+  //     case "INSTAGRAM":
+  //       return instagramProviderService.disconnect(channelId);
+
+  //     default:
+  //       throw new Error("Unsupported channel type");
+  //   }
+  // }
 }
 
 export const channelService = new ChannelService();

@@ -1,10 +1,11 @@
 import { prisma } from "../config/prisma";
-import { Channel, ChannelType } from "@prisma/client";
+import { ChannelType } from "@prisma/client";
+import { ChannelStatus } from "@prisma/client";
 
 export interface CreateChannelData {
   businessId: string;
   type: ChannelType;
-  status: string;
+  status: ChannelStatus;
 }
 
 export class ChannelRepository {
@@ -34,7 +35,7 @@ export class ChannelRepository {
     id: string,
     data: Partial<{
       type: ChannelType;
-      status: string;
+      status: ChannelStatus;
     }>,
   ) {
     return prisma.channel.update({

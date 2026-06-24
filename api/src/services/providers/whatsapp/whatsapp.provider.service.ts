@@ -1,6 +1,7 @@
 import crypto from "crypto";
 import { evolutionService } from "../../evolution.service";
 import { whatsappInstanceRepository } from "../../../repositories/whatsapp-instance.repository";
+import { WhatsAppInstanceStatus } from "@prisma/client";
 
 export class WhatsAppProviderService {
   async create(channelId: string) {
@@ -18,7 +19,7 @@ export class WhatsAppProviderService {
       channelId,
       name: instanceName,
       accessToken: evolutionInstance.instance.accessToken,
-      status: "CONNECTED",
+      status: WhatsAppInstanceStatus.CREATED,
     });
 
     return {
@@ -36,6 +37,69 @@ export class WhatsAppProviderService {
     await evolutionService.deleteInstance(instance.name);
 
     await whatsappInstanceRepository.deleteByChannelId(channelId);
+  }
+
+  async getQrCode(channelId: string) {
+    const instance =
+      await whatsappInstanceRepository.findByChannelId(channelId);
+
+    if (!instance) {
+      throw new Error("WhatsApp instance not found");
+    }
+
+    return evolutionService.getQrCode(instance.name);
+  }
+
+  async getStatus(channelId: string) {
+    const instance =
+      await whatsappInstanceRepository.findByChannelId(channelId);
+
+    if (!instance) {
+      throw new Error("WhatsApp instance not found");
+    }
+
+    const instances = await evolutionService.fetchInstances(instance.name);
+
+    const evolutionInstance = instances[0];
+
+    if (!evolutionInstance) {
+      throw new Error("Evolution instance not found");
+    }
+
+    return {
+      connected: evolutionInstance.connectionStatus === "open",
+      status: evolutionInstance.connectionStatus,
+      number: evolutionInstance.number,
+      profileName: evolutionInstance.profileName,
+    };
+  }
+
+  async sendMessage(channelId: string, to: string, message: string) {
+    const instance =
+      await whatsappInstanceRepository.findByChannelId(channelId);
+
+    if (!instance) {
+      throw new Error("WhatsApp instance not found");
+    }
+
+    return evolutionService.sendMessage(instance.name, to, message);
+  }
+
+  async disconnect(channelId: string) {
+    const instance =
+      await whatsappInstanceRepository.findByChannelId(channelId);
+
+    if (!instance) {
+      throw new Error("WhatsApp instance not found");
+    }
+
+    const result = await evolutionService.logout(instance.name);
+
+    await whatsappInstanceRepository.updateByChannelId(channelId, {
+      status: WhatsAppInstanceStatus.DISCONNECTED,
+    });
+
+    return result;
   }
 }
 

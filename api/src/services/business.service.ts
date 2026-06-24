@@ -26,6 +26,7 @@ export class BusinessService {
   }
 
   async getManyByUserId(userId: string) {
+    console.log("userId desde el service: ", userId);
     return businessRepository.findManyByUserId(userId);
   }
 }

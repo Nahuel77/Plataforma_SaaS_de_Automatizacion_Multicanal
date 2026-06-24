@@ -1,12 +1,8 @@
+import { Prisma, WhatsAppInstanceStatus } from "@prisma/client";
 import { prisma } from "../config/prisma";
 
 export class WhatsAppInstanceRepository {
-  async create(data: {
-    channelId: string;
-    name: string;
-    accessToken: string;
-    status: string;
-  }) {
+  async create(data: Prisma.WhatsAppInstanceUncheckedCreateInput) {
     return prisma.whatsAppInstance.create({
       data,
     });
@@ -24,14 +20,7 @@ export class WhatsAppInstanceRepository {
     });
   }
 
-  async update(
-    id: string,
-    data: Partial<{
-      name: string;
-      accessToken: string;
-      status: string;
-    }>,
-  ) {
+  async update(id: string, data: Prisma.WhatsAppInstanceUpdateInput) {
     return prisma.whatsAppInstance.update({
       where: { id },
       data,
@@ -43,7 +32,7 @@ export class WhatsAppInstanceRepository {
     data: Partial<{
       name: string;
       accessToken: string;
-      status: string;
+      status: WhatsAppInstanceStatus;
     }>,
   ) {
     return prisma.whatsAppInstance.update({
@@ -55,6 +44,13 @@ export class WhatsAppInstanceRepository {
   async deleteByChannelId(channelId: string) {
     return prisma.whatsAppInstance.delete({
       where: { channelId },
+    });
+  }
+
+  async updateStatus(channelId: string, status: WhatsAppInstanceStatus) {
+    return prisma.whatsAppInstance.update({
+      where: { channelId },
+      data: { status },
     });
   }
 }

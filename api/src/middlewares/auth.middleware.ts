@@ -32,9 +32,9 @@ export function authMiddleware(
     const payload = jwtService.verifyToken(token);
 
     req.user = {
-      id: payload.userId,
+      userId: payload.userId,
     };
-
+    console.log("antes del next authMiddleware");
     next();
   } catch (error) {
     return res.status(401).json({

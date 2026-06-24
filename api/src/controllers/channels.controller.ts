@@ -1,8 +1,6 @@
 import { Request, Response } from "express";
 import { channelService } from "../services/channel/channel.service";
 import { createChannelSchema } from "../validations/channel.schemas";
-import { messageSchema } from "../validations/message.schemas";
-import { string } from "zod";
 
 export async function createChannel(req: Request, res: Response) {
   const parsed = createChannelSchema.safeParse(req.body);
@@ -38,49 +36,49 @@ export async function createChannel(req: Request, res: Response) {
   }
 }
 
-// export async function getQrCode(req: Request, res: Response) {
-//   const channelId = req.params.id;
+export async function getQrCode(req: Request, res: Response) {
+  const channelId = req.params.id;
 
-//   if (!channelId) {
-//     return res.status(400).json({
-//       message: "Channel id is required",
-//     });
-//   }
+  if (!channelId || Array.isArray(channelId)) {
+    return res.status(400).json({
+      message: "Invalid business id",
+    });
+  }
 
-//   try {
-//     const result = await channelService.getQrCode(channelId);
+  try {
+    const result = await channelService.getQrCode(channelId);
 
-//     return res.json(result);
-//   } catch (error) {
-//     console.error(error);
+    return res.json(result);
+  } catch (error) {
+    console.error(error);
 
-//     return res.status(500).json({
-//       message: "Failed to get QR Code",
-//     });
-//   }
-// }
+    return res.status(500).json({
+      message: "Failed to get QR Code",
+    });
+  }
+}
 
-// export async function getStatus(req: Request, res: Response) {
-//   const channelId = req.params.id;
+export async function getStatus(req: Request, res: Response) {
+  const channelId = req.params.id;
 
-//   if (!channelId) {
-//     return res.status(400).json({
-//       message: "Channel id is required",
-//     });
-//   }
+  if (!channelId || Array.isArray(channelId)) {
+    return res.status(400).json({
+      message: "Invalid channel id",
+    });
+  }
 
-//   try {
-//     const result = await channelService.getStatus(channelId);
+  try {
+    const result = await channelService.getStatus(channelId);
 
-//     return res.json(result);
-//   } catch (error) {
-//     console.error(error);
+    return res.json(result);
+  } catch (error) {
+    console.error(error);
 
-//     return res.status(500).json({
-//       message: "Failed to get channel status",
-//     });
-//   }
-// }
+    return res.status(500).json({
+      message: "Failed to get channel status",
+    });
+  }
+}
 
 // export async function message(req: Request, res: Response) {
 //   const parsed = messageSchema.safeParse(req.body);

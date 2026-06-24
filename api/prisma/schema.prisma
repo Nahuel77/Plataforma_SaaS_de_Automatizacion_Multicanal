@@ -12,6 +12,29 @@ enum ChannelType {
   INSTAGRAM
 }
 
+enum ChannelStatus {
+  CREATING
+  ACTIVE
+  DISABLED
+  ERROR
+}
+
+enum WhatsAppInstanceStatus {
+  CREATED
+  CONNECTING
+  CONNECTED
+  DISCONNECTED
+  ERROR
+}
+
+enum InstagramInstanceStatus {
+  CREATED
+  CONNECTING
+  CONNECTED
+  DISCONNECTED
+  ERROR
+}
+
 model User {
   id        String   @id @default(uuid())
 
@@ -52,7 +75,7 @@ model Channel {
   business   Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
 
   type   ChannelType
-  status String
+  status ChannelStatus
 
   whatsappInstance WhatsAppInstance?
   instagramInstance InstagramInstance?
@@ -69,7 +92,7 @@ model WhatsAppInstance {
 
   name        String
   accessToken String @unique
-  status      String
+  status      WhatsAppInstanceStatus
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -85,9 +108,9 @@ model InstagramInstance {
   refreshToken String?
 
   instagramAccountId String?
-  pageId String?
+  pageId              String?
 
-  status String
+  status InstagramInstanceStatus
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
