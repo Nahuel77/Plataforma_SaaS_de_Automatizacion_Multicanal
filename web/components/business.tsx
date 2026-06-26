@@ -13,9 +13,9 @@ type Props = {
   business: Business;
 };
 
-export default function Establecimiento({ business }: Props) {
+export default function Business({ business }: Props) {
   return (
-    <Link href={`/establishments/${business.id}`}>
+    <Link href={`/business/${business.id}`}>
       <div
         className="
           flex

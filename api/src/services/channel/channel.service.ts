@@ -19,9 +19,9 @@ export class ChannelService {
           const result = await whatsappProviderService.create(channel.id);
 
           await channelRepository.update(channel.id, {
-            status: ChannelStatus.ACTIVE,
+            status: ChannelStatus.PENDING_CONNECTION,
           });
-
+          console.log("resultado desde el service: ", result);
           return result;
         }
 

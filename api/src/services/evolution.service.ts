@@ -3,6 +3,8 @@ import axios from "axios";
 
 export class EvolutionService {
   async createInstance(instanceName: string) {
+    console.log("evolutionservice create");
+    console.log("EVOLUTION URL: ", process.env.EVOLUTION_API_URL);
     const response = await axios.post(
       `${process.env.EVOLUTION_API_URL}/instance/create`,
       { instanceName, integration: "WHATSAPP-BAILEYS" },

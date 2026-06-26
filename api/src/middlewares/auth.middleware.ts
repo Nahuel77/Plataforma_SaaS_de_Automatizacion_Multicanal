@@ -34,7 +34,6 @@ export function authMiddleware(
     req.user = {
       userId: payload.userId,
     };
-    console.log("antes del next authMiddleware");
     next();
   } catch (error) {
     return res.status(401).json({

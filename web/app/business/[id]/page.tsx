@@ -52,7 +52,7 @@ export default async function Page({ params }: Props) {
             <div className="mt-4 text-sm text-gray-500">{business.city}</div>
           </div>
           <Link
-            href="/channels/new"
+            href={`/business/${business.id}/channels/new`}
             className="flex self-end mt-5 mr-15 items-center text-xl justify-center rounded-md px-6 h-20 font-medium text-white transition hover:opacity-90 cursor-pointer"
             style={{
               background: "var(--gradient-text)",

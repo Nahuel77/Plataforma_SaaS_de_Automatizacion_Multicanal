@@ -6,16 +6,17 @@ export async function createChannel(req: Request, res: Response) {
   const parsed = createChannelSchema.safeParse(req.body);
 
   if (!parsed.success) {
-    return res.status(400).json(parsed.error.flatten());
+    return res.status(400).json({
+      message: "Validation error",
+      errors: parsed.error.issues.map((err) => ({
+        path: err.path,
+        message: err.message,
+      })),
+    });
   }
 
   const businessId = req.params.businessId;
-
-  if (!businessId) {
-    return res.status(400).json({
-      message: "Business id is required",
-    });
-  }
+  console.log("businessId desde el controller: ", businessId);
 
   if (!businessId || Array.isArray(businessId)) {
     return res.status(400).json({

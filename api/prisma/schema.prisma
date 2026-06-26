@@ -14,6 +14,7 @@ enum ChannelType {
 
 enum ChannelStatus {
   CREATING
+  PENDING_CONNECTION
   ACTIVE
   DISABLED
   ERROR
@@ -91,7 +92,7 @@ model WhatsAppInstance {
   channel   Channel @relation(fields: [channelId], references: [id], onDelete: Cascade)
 
   name        String
-  accessToken String @unique
+  accessToken String? @unique
   status      WhatsAppInstanceStatus
 
   createdAt DateTime @default(now())

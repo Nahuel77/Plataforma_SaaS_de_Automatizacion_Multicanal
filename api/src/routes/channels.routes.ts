@@ -1,10 +1,10 @@
 import { Router } from "express";
-import {} from "../controllers/channels.controller";
+import { getQrCode } from "../controllers/channels.controller";
 import { authMiddleware } from "../middlewares/auth.middleware";
 
 const router = Router();
 
-// router.get("/:id/qrcode", authMiddleware, getQrCode);
+router.get("/:id/qrcode", authMiddleware, getQrCode);
 // router.get("/:id/status", authMiddleware, getStatus);
 // router.post("/:id/message", authMiddleware, message);
 // router.post("/:id/disconnect", authMiddleware, disconnect);

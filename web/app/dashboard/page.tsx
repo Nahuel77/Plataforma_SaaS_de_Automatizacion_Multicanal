@@ -1,4 +1,4 @@
-import Establecimiento from "@/components/establecimiento";
+import Business from "@/components/business";
 import { Sidebar } from "@/components/sidebar";
 import Link from "next/link";
 import { headers } from "next/headers";
@@ -40,7 +40,7 @@ export default async function DashboardPage() {
           </div>
 
           <Link
-            href="/establishments/new"
+            href="/business/new"
             className="flex self-end mt-5 mr-15 items-center text-xl justify-center rounded-md px-6 h-20 font-medium text-white transition hover:opacity-90 cursor-pointer"
             style={{
               background: "var(--gradient-text)",
@@ -61,7 +61,7 @@ export default async function DashboardPage() {
 
           <div className="grid grid-cols-3 gap-4 w-full">
             {businesses.map((business) => (
-              <Establecimiento key={business.id} business={business} />
+              <Business key={business.id} business={business} />
             ))}
           </div>
 

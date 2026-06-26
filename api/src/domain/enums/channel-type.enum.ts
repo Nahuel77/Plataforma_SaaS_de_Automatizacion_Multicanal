@@ -1,4 +1,0 @@
-enum ChannelType {
-  WHATSAPP,
-  INSTAGRAM,
-}

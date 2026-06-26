@@ -1,0 +1,35 @@
+type ChannelType = "WHATSAPP" | "INSTAGRAM";
+
+export async function createChannel(businessId: string, type: ChannelType) {
+  const res = await fetch(`/api/channels?businessId=${businessId}`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    credentials: "include",
+    body: JSON.stringify({
+      type,
+    }),
+  });
+
+  if (!res.ok) {
+    const error = await res.json();
+    throw new Error(error?.message || "Failed to create channel");
+  }
+
+  return res.json();
+}
+
+export async function getQrCode(channelId: string) {
+  const res = await fetch(`/api/channels/${channelId}/qrcode`, {
+    cache: "no-store",
+  });
+
+  if (!res.ok) {
+    const error = await res.json();
+
+    throw new Error(error.message ?? "Failed to get QR Code");
+  }
+
+  return res.json();
+}
