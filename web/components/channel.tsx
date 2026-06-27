@@ -5,6 +5,7 @@ import Link from "next/link";
 type Channel = {
   channelId: string;
   type: string;
+  status: string;
 };
 
 type Props = {
@@ -31,6 +32,7 @@ export default function Channel({ channel }: Props) {
         "
       >
         <h3 className="text-2xl font-semibold">{channel.type}</h3>
+        <h2 className="text-md">estado: {channel.status}</h2>
       </div>
     </Link>
   );

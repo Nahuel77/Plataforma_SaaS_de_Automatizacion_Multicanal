@@ -1,7 +1,8 @@
 import crypto from "crypto";
 import { evolutionService } from "../../evolution.service";
 import { whatsappInstanceRepository } from "../../../repositories/whatsapp-instance.repository";
-import { WhatsAppInstanceStatus } from "@prisma/client";
+import { ChannelStatus, WhatsAppInstanceStatus } from "@prisma/client";
+import { channelRepository } from "../../../repositories/channel.repository";
 
 export class WhatsAppProviderService {
   async create(channelId: string) {
@@ -69,6 +70,12 @@ export class WhatsAppProviderService {
 
     if (!evolutionInstance) {
       throw new Error("Evolution instance not found");
+    }
+
+    if (evolutionInstance.connectionStatus === "open") {
+      await channelRepository.update(channelId, {
+        status: ChannelStatus.ACTIVE,
+      });
     }
 
     return {

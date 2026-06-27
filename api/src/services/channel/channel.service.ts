@@ -21,7 +21,6 @@ export class ChannelService {
           await channelRepository.update(channel.id, {
             status: ChannelStatus.PENDING_CONNECTION,
           });
-          console.log("resultado desde el service: ", result);
           return result;
         }
 

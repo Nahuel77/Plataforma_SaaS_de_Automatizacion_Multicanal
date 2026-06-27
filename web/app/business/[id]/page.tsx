@@ -12,6 +12,7 @@ type Props = {
 type Channel = {
   channelId: string;
   type: string;
+  status: string;
 };
 
 async function getBusinessById(id: string) {
