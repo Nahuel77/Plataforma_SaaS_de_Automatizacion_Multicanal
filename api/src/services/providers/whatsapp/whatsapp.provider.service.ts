@@ -10,10 +10,16 @@ export class WhatsAppProviderService {
     const evolutionInstance =
       await evolutionService.createInstance(instanceName);
 
-    await evolutionService.setWebhook(
-      instanceName,
-      `${process.env.API_URL}/webhooks/evolution`,
-    );
+    // await evolutionService.setWebhook(
+    //   instanceName,
+    //   `${process.env.API_URL}/webhooks/evolution`,
+    // );
+
+    const webhookUrl = `${process.env.API_URL}/webhooks/evolution`;
+    const result = await evolutionService.setWebhook(instanceName, webhookUrl);
+
+    console.log("SET WEBHOOK RESPONSE");
+    console.dir(result, { depth: null });
 
     await whatsappInstanceRepository.create({
       channelId,

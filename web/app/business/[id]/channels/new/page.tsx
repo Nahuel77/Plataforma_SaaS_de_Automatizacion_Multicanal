@@ -2,10 +2,10 @@
 
 import { Sidebar } from "@/components/sidebar";
 import { useRouter, useParams } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import type { ChannelType } from "@/lib/types/channel";
-import { createChannel, getQrCode } from "@/lib/api/channels";
+import { createChannel, getQrCode, getChannelStatus } from "@/lib/api/channels";
 
 type ChannelForm = {
   channelType: ChannelType;
@@ -19,25 +19,50 @@ export default function NewChannel() {
   const [channelId, setChannelId] = useState<string | null>(null);
   const [showQr, setShowQr] = useState(false);
   const [qrCode, setQrCode] = useState<string | null>(null);
+  const pollingRef = useRef<NodeJS.Timeout | null>(null);
   const {
     register,
     handleSubmit,
     formState: { isSubmitting },
   } = useForm<ChannelForm>();
 
+  useEffect(() => {
+    return () => {
+      if (pollingRef.current) {
+        clearInterval(pollingRef.current);
+      }
+    };
+  }, []);
+
+  async function waitForConnection(channelId: string) {
+    pollingRef.current = setInterval(async () => {
+      try {
+        const status = await getChannelStatus(channelId);
+
+        if (status.connected) {
+          if (pollingRef.current) {
+            clearInterval(pollingRef.current);
+          }
+
+          setShowQr(false);
+
+          router.push(`/business/${businessId}`);
+        }
+      } catch (err) {
+        console.error(err);
+      }
+    }, 2000);
+  }
+
   async function onSubmit(data: ChannelForm) {
     try {
       setIsCreatingChannel(true);
-
       const response = await createChannel(businessId, data.channelType);
-
       setChannelId(response.channelId);
-
       setShowQr(true);
-
       const qr = await getQrCode(response.channelId);
-
       setQrCode(qr.base64);
+      waitForConnection(response.channelId);
     } catch (error) {
       console.error(error);
       setIsCreatingChannel(false);

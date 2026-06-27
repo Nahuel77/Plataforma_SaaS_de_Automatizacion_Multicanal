@@ -16,7 +16,6 @@ export async function createChannel(req: Request, res: Response) {
   }
 
   const businessId = req.params.businessId;
-  console.log("businessId desde el controller: ", businessId);
 
   if (!businessId || Array.isArray(businessId)) {
     return res.status(400).json({

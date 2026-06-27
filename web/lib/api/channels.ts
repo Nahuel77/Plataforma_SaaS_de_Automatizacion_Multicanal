@@ -33,3 +33,15 @@ export async function getQrCode(channelId: string) {
 
   return res.json();
 }
+
+export async function getChannelStatus(channelId: string) {
+  const res = await fetch(`/api/channels/${channelId}/status`, {
+    method: "GET",
+  });
+
+  if (!res.ok) {
+    throw new Error("Failed to get channel status");
+  }
+
+  return res.json();
+}

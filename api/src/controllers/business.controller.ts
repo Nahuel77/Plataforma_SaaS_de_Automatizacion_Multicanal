@@ -2,10 +2,8 @@ import { Request, Response } from "express";
 import { businessService } from "../services/business.service";
 
 export async function getBusiness(req: Request, res: Response) {
-  console.log("antes del try controller");
   try {
     const userId = req.user.userId;
-    console.log("userId desde el controller: ", userId);
     const businesses = await businessService.getManyByUserId(userId);
 
     return res.status(200).json(businesses);
@@ -18,10 +16,11 @@ export async function getBusiness(req: Request, res: Response) {
   }
 }
 
+export async function getChannelsByBusiness(req: Request, res: Response) {}
+
 export async function createBusiness(req: Request, res: Response) {
   try {
     const userId = req.user.userId;
-    console.log("USER ID CONTROLLER:", req.user);
     if (!userId) {
       return res.status(401).json({
         message: "User not authenticated",
