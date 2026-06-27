@@ -1,6 +1,7 @@
 import { Request, Response } from "express";
 import { channelService } from "../services/channel/channel.service";
 import { createChannelSchema } from "../validations/channel.schemas";
+import { businessService } from "../services/business.service";
 
 export async function createChannel(req: Request, res: Response) {
   const parsed = createChannelSchema.safeParse(req.body);
@@ -76,6 +77,26 @@ export async function getStatus(req: Request, res: Response) {
 
     return res.status(500).json({
       message: "Failed to get channel status",
+    });
+  }
+}
+
+export async function getChannelsByBusiness(req: Request, res: Response) {
+  try {
+    const { businessId } = req.params;
+
+    if (!businessId || Array.isArray(businessId)) {
+      return res.status(400).json({
+        message: "Invalid channel id",
+      });
+    }
+
+    const channels = await channelService.getManyByBusinessId(businessId);
+
+    return res.status(200).json(channels);
+  } catch (err) {
+    return res.status(500).json({
+      message: "Internal server error",
     });
   }
 }

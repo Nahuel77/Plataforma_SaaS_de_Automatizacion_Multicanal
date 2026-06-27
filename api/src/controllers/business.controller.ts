@@ -16,8 +16,6 @@ export async function getBusiness(req: Request, res: Response) {
   }
 }
 
-export async function getChannelsByBusiness(req: Request, res: Response) {}
-
 export async function createBusiness(req: Request, res: Response) {
   try {
     const userId = req.user.userId;

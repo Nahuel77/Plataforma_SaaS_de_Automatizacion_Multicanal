@@ -25,9 +25,14 @@ export class ChannelRepository {
     });
   }
 
-  async findByBusinessId(businessId: string) {
+  async findManyByBusinessId(businessId: string) {
     return prisma.channel.findMany({
-      where: { businessId },
+      where: {
+        businessId,
+      },
+      orderBy: {
+        createdAt: "desc",
+      },
     });
   }
 

@@ -4,7 +4,6 @@ import { CreateBusinessRepositoryDTO } from "../validations/business.schemas";
 export class BusinessRepository {
   async create(data: CreateBusinessRepositoryDTO) {
     const { userId, ...rest } = data;
-    console.log("USER ID REPOSITORY:", data.userId);
     if (!userId) {
       throw new Error("userId is missing in repository");
     }

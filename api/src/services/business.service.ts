@@ -6,7 +6,6 @@ import {
 
 export class BusinessService {
   async create(userId: string, data: CreateBusinessDTO) {
-    console.log("USER ID SERVICE:", userId);
     const validatedData = businessSchema.parse(data);
 
     return businessRepository.create({
@@ -26,7 +25,6 @@ export class BusinessService {
   }
 
   async getManyByUserId(userId: string) {
-    console.log("userId desde el service: ", userId);
     return businessRepository.findManyByUserId(userId);
   }
 }

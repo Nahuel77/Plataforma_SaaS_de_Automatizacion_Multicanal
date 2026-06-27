@@ -106,6 +106,10 @@ export class ChannelService {
     }
   }
 
+  async getManyByBusinessId(businessId: string) {
+    return channelRepository.findManyByBusinessId(businessId);
+  }
+
   // async sendMessage(channelId: string, data: messageDTO) {
   //   const channel = await channelRepository.findById(channelId);
 

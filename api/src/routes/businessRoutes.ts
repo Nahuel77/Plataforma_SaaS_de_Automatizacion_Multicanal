@@ -4,9 +4,11 @@ import {
   createBusiness,
   getBusiness,
   getBusinessById,
-  getChannelsByBusiness,
 } from "../controllers/business.controller";
-import { createChannel } from "../controllers/channels.controller";
+import {
+  createChannel,
+  getChannelsByBusiness,
+} from "../controllers/channels.controller";
 
 const router = Router();
 
