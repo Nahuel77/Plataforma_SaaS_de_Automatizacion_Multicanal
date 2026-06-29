@@ -46,3 +46,17 @@ export async function getChannelStatus(channelId: string) {
 
   return res.json();
 }
+
+export async function disconnectChannel(channelId: string) {
+  const res = await fetch(`/api/channels/${channelId}/disconnect`, {
+    method: "POST",
+  });
+
+  if (!res.ok) {
+    const error = await res.json();
+
+    throw new Error(error?.message || "Failed to disconnect channel");
+  }
+
+  return res.json();
+}

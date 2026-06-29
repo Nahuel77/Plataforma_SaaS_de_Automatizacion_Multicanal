@@ -1,6 +1,7 @@
 import { Sidebar } from "@/components/sidebar";
 import { getChannelById } from "@/lib/api/channels.server";
 import ChannelQr from "./channel-qr";
+import ChannelActions from "@/lib/api/channels-actions";
 
 type Props = {
   params: Promise<{
@@ -11,7 +12,6 @@ type Props = {
 
 export default async function ChannelPage({ params }: Props) {
   const { channelId } = await params;
-
   const channel = await getChannelById(channelId);
 
   return (
@@ -26,8 +26,10 @@ export default async function ChannelPage({ params }: Props) {
           <p>Estado: {channel.status}</p>
           <p>Creado: {channel.createdAt}</p>
         </div>
-
-        <ChannelQr channelId={channel.id} />
+        <div>
+          <ChannelActions channelId={channel.id} />
+          <ChannelQr channelId={channel.id} />
+        </div>
       </div>
     </div>
   );

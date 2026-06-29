@@ -11,11 +11,6 @@ export class WhatsAppProviderService {
     const evolutionInstance =
       await evolutionService.createInstance(instanceName);
 
-    // await evolutionService.setWebhook(
-    //   instanceName,
-    //   `${process.env.API_URL}/webhooks/evolution`,
-    // );
-
     const webhookUrl = `${process.env.API_URL}/webhooks/evolution`;
     const result = await evolutionService.setWebhook(instanceName, webhookUrl);
 
@@ -109,6 +104,10 @@ export class WhatsAppProviderService {
 
     await whatsappInstanceRepository.updateByChannelId(channelId, {
       status: WhatsAppInstanceStatus.DISCONNECTED,
+    });
+
+    await channelRepository.update(channelId, {
+      status: ChannelStatus.PENDING_CONNECTION,
     });
 
     return result;
