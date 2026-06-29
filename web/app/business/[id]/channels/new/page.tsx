@@ -5,7 +5,11 @@ import { useRouter, useParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import type { ChannelType } from "@/lib/types/channel";
-import { createChannel, getQrCode, getChannelStatus } from "@/lib/api/channels";
+import {
+  createChannel,
+  getQrCode,
+  getChannelStatus,
+} from "@/lib/api/channels.client";
 
 type ChannelForm = {
   channelType: ChannelType;

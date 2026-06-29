@@ -1,3 +1,4 @@
+import { channel } from "diagnostics_channel";
 import { channelRepository } from "../../repositories/channel.repository";
 import { CreateChannelInput } from "../../validations/channel.schemas";
 import { instagramProviderService } from "../providers/instagram/instagram.provider.service";
@@ -109,6 +110,10 @@ export class ChannelService {
     return channelRepository.findManyByBusinessId(businessId);
   }
 
+  async getChannelById(channelId: string) {
+    return channelRepository.findById(channelId);
+  }
+
   // async sendMessage(channelId: string, data: messageDTO) {
   //   const channel = await channelRepository.findById(channelId);
 
@@ -132,24 +137,24 @@ export class ChannelService {
   //   }
   // }
 
-  // async disconnect(channelId: string) {
-  //   const channel = await channelRepository.findById(channelId);
+  async disconnect(channelId: string) {
+    const channel = await channelRepository.findById(channelId);
 
-  //   if (!channel) {
-  //     throw new Error("Channel not found");
-  //   }
+    if (!channel) {
+      throw new Error("Channel not found");
+    }
 
-  //   switch (channel.type) {
-  //     case "WHATSAPP":
-  //       return whatsappProviderService.disconnect(channelId);
+    switch (channel.type) {
+      case "WHATSAPP":
+        return whatsappProviderService.disconnect(channelId);
 
-  //     case "INSTAGRAM":
-  //       return instagramProviderService.disconnect(channelId);
+      case "INSTAGRAM":
+        return instagramProviderService.disconnect(channelId);
 
-  //     default:
-  //       throw new Error("Unsupported channel type");
-  //   }
-  // }
+      default:
+        throw new Error("Unsupported channel type");
+    }
+  }
 }
 
 export const channelService = new ChannelService();

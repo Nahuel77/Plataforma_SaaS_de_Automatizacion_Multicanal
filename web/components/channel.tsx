@@ -3,18 +3,19 @@
 import Link from "next/link";
 
 type Channel = {
-  channelId: string;
+  id: string;
   type: string;
   status: string;
 };
 
 type Props = {
+  businessId: string;
   channel: Channel;
 };
 
-export default function Channel({ channel }: Props) {
+export default function Channel({ businessId, channel }: Props) {
   return (
-    <Link href={`/channel/${channel.channelId}`}>
+    <Link href={`/business/${businessId}/channels/${channel.id}`}>
       <div
         className="
           flex
@@ -31,8 +32,8 @@ export default function Channel({ channel }: Props) {
           transition-colors
         "
       >
-        <h3 className="text-2xl font-semibold">{channel.type}</h3>
-        <h2 className="text-md">estado: {channel.status}</h2>
+        <h2 className="text-2xl font-semibold">{channel.type}</h2>
+        <h3 className="text-md">Estado: {channel.status}</h3>
       </div>
     </Link>
   );

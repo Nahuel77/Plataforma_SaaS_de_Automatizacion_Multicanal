@@ -1,7 +1,8 @@
 import Channel from "@/components/channel";
 import { Sidebar } from "@/components/sidebar";
-import { cookies, headers } from "next/headers";
+import { headers } from "next/headers";
 import Link from "next/link";
+import { getBusinessById } from "@/lib/api/business";
 
 type Props = {
   params: {
@@ -10,30 +11,10 @@ type Props = {
 };
 
 type Channel = {
-  channelId: string;
+  id: string;
   type: string;
   status: string;
 };
-
-async function getBusinessById(id: string) {
-  const cookieStore = await cookies();
-  const token = cookieStore.get("token")?.value;
-
-  const res = await fetch(`${process.env.API_URL}/business/${id}`, {
-    method: "GET",
-    cache: "no-store",
-    headers: {
-      Authorization: `Bearer ${token ?? ""}`,
-      "Content-Type": "application/json",
-    },
-  });
-
-  if (!res.ok) {
-    throw new Error("Failed to fetch business");
-  }
-
-  return res.json();
-}
 
 export default async function Page({ params }: Props) {
   const { id } = await params;
@@ -92,7 +73,11 @@ export default async function Page({ params }: Props) {
 
           <div className="grid grid-cols-3 gap-4 w-full">
             {channels.map((channel) => (
-              <Channel key={channel.channelId} channel={channel} />
+              <Channel
+                key={channel.id}
+                businessId={business.id}
+                channel={channel}
+              />
             ))}
           </div>
           <div

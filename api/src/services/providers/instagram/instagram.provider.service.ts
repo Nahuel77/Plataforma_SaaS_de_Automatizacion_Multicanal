@@ -10,6 +10,10 @@ export class InstagramProviderService {
   async delete(channelId: string) {
     // revoke token
   }
+
+  async disconnect(channelId: string) {
+    // disc
+  }
 }
 
 export const instagramProviderService = new InstagramProviderService();

@@ -14,6 +14,7 @@ export async function createChannel(businessId: string, type: ChannelType) {
 
   if (!res.ok) {
     const error = await res.json();
+
     throw new Error(error?.message || "Failed to create channel");
   }
 
@@ -36,7 +37,7 @@ export async function getQrCode(channelId: string) {
 
 export async function getChannelStatus(channelId: string) {
   const res = await fetch(`/api/channels/${channelId}/status`, {
-    method: "GET",
+    cache: "no-store",
   });
 
   if (!res.ok) {

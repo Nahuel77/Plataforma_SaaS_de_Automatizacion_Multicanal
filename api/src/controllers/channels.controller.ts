@@ -131,27 +131,27 @@ export async function getChannelsByBusiness(req: Request, res: Response) {
 //   }
 // }
 
-// export async function disconnect(req: Request, res: Response) {
-//   const channelId = req.params.id;
+export async function disconnect(req: Request, res: Response) {
+  const channelId = req.params.id;
 
-//   if (!channelId) {
-//     return res.status(400).json({
-//       message: "Channel id is required",
-//     });
-//   }
+  if (!channelId || Array.isArray(channelId)) {
+    return res.status(400).json({
+      message: "Channel id is required",
+    });
+  }
 
-//   try {
-//     const result = await channelService.disconnect(channelId);
+  try {
+    const result = await channelService.disconnect(channelId);
 
-//     return res.json(result);
-//   } catch (error) {
-//     console.error(error);
+    return res.json(result);
+  } catch (error) {
+    console.error(error);
 
-//     return res.status(500).json({
-//       message: "Failed to disconnect channel",
-//     });
-//   }
-// }
+    return res.status(500).json({
+      message: "Failed to disconnect channel",
+    });
+  }
+}
 
 // export async function deleteChannel(req: Request, res: Response) {
 //   const channelId = req.params.id;
@@ -174,3 +174,23 @@ export async function getChannelsByBusiness(req: Request, res: Response) {
 //     });
 //   }
 // }
+
+export async function getChannelById(req: Request, res: Response) {
+  try {
+    const { id } = req.params;
+
+    if (!id || Array.isArray(id)) {
+      return res.status(400).json({
+        message: "Channel id is required",
+      });
+    }
+
+    const channel = await channelService.getChannelById(id);
+
+    return res.status(200).json(channel);
+  } catch (err) {
+    return res.status(500).json({
+      message: "Internal server error",
+    });
+  }
+}
