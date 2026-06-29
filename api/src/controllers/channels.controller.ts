@@ -153,27 +153,27 @@ export async function disconnect(req: Request, res: Response) {
   }
 }
 
-// export async function deleteChannel(req: Request, res: Response) {
-//   const channelId = req.params.id;
+export async function deleteChannel(req: Request, res: Response) {
+  const channelId = req.params.id;
 
-//   if (!channelId) {
-//     return res.status(400).json({
-//       message: "Channel id is required",
-//     });
-//   }
+  if (!channelId || Array.isArray(channelId)) {
+    return res.status(400).json({
+      message: "Channel id is required",
+    });
+  }
 
-//   try {
-//     const result = await channelService.deleteChannel(channelId);
+  try {
+    const result = await channelService.deleteChannel(channelId);
 
-//     return res.json(result);
-//   } catch (error) {
-//     console.error(error);
+    return res.json(result);
+  } catch (error) {
+    console.error(error);
 
-//     return res.status(500).json({
-//       message: "Failed to delete channel",
-//     });
-//   }
-// }
+    return res.status(500).json({
+      message: "Failed to delete channel",
+    });
+  }
+}
 
 export async function getChannelById(req: Request, res: Response) {
   try {

@@ -1,5 +1,6 @@
 import { Router } from "express";
 import {
+  deleteChannel,
   disconnect,
   getChannelById,
   getQrCode,
@@ -14,6 +15,6 @@ router.get("/:id/status", authMiddleware, getStatus);
 router.post("/:id/disconnect", authMiddleware, disconnect);
 router.get("/:id/getbyid", authMiddleware, getChannelById);
 // router.post("/:id/message", authMiddleware, message);
-// router.delete("/:id", authMiddleware, deleteChannel);
+router.delete("/:id", authMiddleware, deleteChannel);
 
 export default router;

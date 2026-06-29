@@ -17,7 +17,12 @@ export class ChannelRepository {
 
   async findById(id: string) {
     return prisma.channel.findUnique({
-      where: { id },
+      where: {
+        id,
+        status: {
+          not: ChannelStatus.DISABLED,
+        },
+      },
       include: {
         whatsappInstance: true,
         instagramInstance: true,
@@ -29,6 +34,9 @@ export class ChannelRepository {
     return prisma.channel.findMany({
       where: {
         businessId,
+        status: {
+          not: ChannelStatus.DISABLED,
+        },
       },
       orderBy: {
         createdAt: "desc",

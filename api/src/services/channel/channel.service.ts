@@ -50,7 +50,9 @@ export class ChannelService {
   async deleteChannel(channelId: string) {
     const channel = await channelRepository.findById(channelId);
 
-    if (!channel) throw new Error("Channel not found");
+    if (!channel) {
+      throw new Error("Channel not found");
+    }
 
     switch (channel.type) {
       case "WHATSAPP":
@@ -60,9 +62,14 @@ export class ChannelService {
       case "INSTAGRAM":
         await instagramProviderService.delete(channelId);
         break;
+
+      default:
+        throw new Error("Unsupported channel type");
     }
 
-    await channelRepository.delete(channelId);
+    await channelRepository.update(channelId, {
+      status: ChannelStatus.DISABLED,
+    });
 
     return { success: true };
   }

@@ -11,7 +11,7 @@ type Props = {
 };
 
 export default async function ChannelPage({ params }: Props) {
-  const { channelId } = await params;
+  const { id: businessId, channelId } = await params;
   const channel = await getChannelById(channelId);
 
   return (
@@ -27,7 +27,7 @@ export default async function ChannelPage({ params }: Props) {
           <p>Creado: {channel.createdAt}</p>
         </div>
         <div>
-          <ChannelActions channelId={channel.id} />
+          <ChannelActions businessId={businessId} channelId={channel.id} />
           <ChannelQr channelId={channel.id} />
         </div>
       </div>

@@ -60,3 +60,17 @@ export async function disconnectChannel(channelId: string) {
 
   return res.json();
 }
+
+export async function deleteChannel(channelId: string) {
+  const res = await fetch(`/api/channels/${channelId}/delete`, {
+    method: "DELETE",
+  });
+
+  if (!res.ok) {
+    const error = await res.json();
+
+    throw new Error(error?.message || "Failed to delete channel");
+  }
+
+  return res.json();
+}

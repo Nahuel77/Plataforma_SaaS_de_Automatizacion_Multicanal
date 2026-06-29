@@ -1,13 +1,15 @@
 "use client";
 
-import { disconnectChannel } from "@/lib/api/channels.client";
+import { deleteChannel, disconnectChannel } from "@/lib/api/channels.client";
 import { useRouter } from "next/navigation";
+import { notFound } from "next/navigation";
 
 type Props = {
+  businessId: string;
   channelId: string;
 };
 
-export default function ChannelActions({ channelId }: Props) {
+export default function ChannelActions({ businessId, channelId }: Props) {
   const router = useRouter();
 
   async function handleDisconnect() {
@@ -19,10 +21,21 @@ export default function ChannelActions({ channelId }: Props) {
     }
   }
 
+  async function handleDelete() {
+    try {
+      await deleteChannel(channelId);
+      router.replace(`/business/${businessId}`);
+    } catch (err) {
+      notFound();
+      console.error(err);
+    }
+  }
+
   return (
-    <button
-      onClick={handleDisconnect}
-      className="
+    <div>
+      <button
+        onClick={handleDisconnect}
+        className="
         block
         max-w-md
         w-full
@@ -36,9 +49,30 @@ export default function ChannelActions({ channelId }: Props) {
         hover:opacity-90
         cursor-pointer
       "
-      style={{ background: "var(--gradient-text)" }}
-    >
-      Desconectar
-    </button>
+        style={{ background: "var(--gradient-text)" }}
+      >
+        Desconectar
+      </button>
+      <button
+        onClick={handleDelete}
+        className="
+      block
+        max-w-md
+        w-full
+        rounded-md
+        px-6
+        py-3
+        my-3
+        font-medium
+        text-white
+        transition
+        hover:opacity-90
+        cursor-pointer
+      "
+        style={{ background: "var(--gradient-text)" }}
+      >
+        Eliminar
+      </button>
+    </div>
   );
 }
