@@ -2,7 +2,8 @@ import Channel from "@/components/channel";
 import { Sidebar } from "@/components/sidebar";
 import { headers } from "next/headers";
 import Link from "next/link";
-import { getBusinessById } from "@/lib/api/business";
+import { getBusinessById } from "@/lib/api/business.server";
+import BusinessActions from "@/lib/api/business-actions";
 
 type Props = {
   params: {
@@ -69,7 +70,9 @@ export default async function Page({ params }: Props) {
             Nuevo Canal
           </Link>
         </div>
-        <div></div>
+        <div>
+          <BusinessActions businessId={id} />
+        </div>
         <div className="my-8">
           <h3 className="text-3xl mb-6">Canales Activos</h3>
 

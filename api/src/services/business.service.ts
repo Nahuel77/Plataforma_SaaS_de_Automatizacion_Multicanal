@@ -27,6 +27,10 @@ export class BusinessService {
   async getManyByUserId(userId: string) {
     return businessRepository.findManyByUserId(userId);
   }
+
+  async editBusiness(id: string, data: any) {
+    return businessRepository.edit(id, data);
+  }
 }
 
 export const businessService = new BusinessService();

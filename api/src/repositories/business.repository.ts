@@ -40,6 +40,23 @@ export class BusinessRepository {
       },
     });
   }
+
+  async edit(id: string, data: any) {
+    return prisma.business.update({
+      where: { id },
+      data: {
+        ...(data.name !== undefined && { name: data.name }),
+        ...(data.description !== undefined && {
+          description: data.description,
+        }),
+        ...(data.city !== undefined && { city: data.city }),
+        ...(data.address !== undefined && { address: data.address }),
+        ...(data.businessHour !== undefined && {
+          businessHour: data.businessHour,
+        }),
+      },
+    });
+  }
 }
 
 export const businessRepository = new BusinessRepository();

@@ -56,3 +56,19 @@ export async function getBusinessById(req: Request, res: Response) {
     return res.status(500).json({ message: "Server error" });
   }
 }
+
+export async function editBusiness(req: Request, res: Response) {
+  try {
+    const { id } = req.params;
+
+    if (!id || Array.isArray(id)) {
+      return res.status(400).json({ message: "Invalid id" });
+    }
+    const updatedBusiness = await businessService.editBusiness(id, req.body);
+
+    return res.status(200).json(updatedBusiness);
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ message: "Server error" });
+  }
+}
