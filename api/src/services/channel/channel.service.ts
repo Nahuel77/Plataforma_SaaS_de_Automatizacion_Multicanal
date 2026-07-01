@@ -10,6 +10,7 @@ export class ChannelService {
     // 1. crear canal base
     const channel = await channelRepository.create({
       businessId,
+      name: data.name,
       type: data.type,
       status: ChannelStatus.CREATING,
     });

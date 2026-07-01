@@ -4,6 +4,7 @@ import { ChannelStatus } from "@prisma/client";
 
 export interface CreateChannelData {
   businessId: string;
+  name: string;
   type: ChannelType;
   status: ChannelStatus;
 }

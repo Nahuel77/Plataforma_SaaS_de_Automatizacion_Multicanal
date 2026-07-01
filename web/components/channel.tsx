@@ -4,6 +4,7 @@ import Link from "next/link";
 
 type Channel = {
   id: string;
+  name: string;
   type: string;
   status: string;
 };
@@ -32,8 +33,9 @@ export default function Channel({ businessId, channel }: Props) {
           transition-colors
         "
       >
-        <h2 className="text-2xl font-semibold">{channel.type}</h2>
-        <h3 className="text-md">Estado: {channel.status}</h3>
+        <h2 className="text-2xl font-semibold my-1">{channel.type}</h2>
+        <h2 className="text-xl my-1">{channel.name}</h2>
+        <h3 className="text-md my-1">Estado: {channel.status}</h3>
       </div>
     </Link>
   );

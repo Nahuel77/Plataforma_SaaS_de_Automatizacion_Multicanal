@@ -1,6 +1,10 @@
 type ChannelType = "WHATSAPP" | "INSTAGRAM";
 
-export async function createChannel(businessId: string, type: ChannelType) {
+export async function createChannel(
+  businessId: string,
+  name: string,
+  type: ChannelType,
+) {
   const res = await fetch(`/api/channels?businessId=${businessId}`, {
     method: "POST",
     headers: {
@@ -8,6 +12,7 @@ export async function createChannel(businessId: string, type: ChannelType) {
     },
     credentials: "include",
     body: JSON.stringify({
+      name,
       type,
     }),
   });

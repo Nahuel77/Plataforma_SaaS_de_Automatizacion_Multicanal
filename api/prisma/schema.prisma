@@ -75,6 +75,7 @@ model Channel {
   businessId String
   business   Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
 
+  name   String?
   type   ChannelType
   status ChannelStatus
 

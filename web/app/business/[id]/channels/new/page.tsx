@@ -12,6 +12,7 @@ import {
 } from "@/lib/api/channels.client";
 
 type ChannelForm = {
+  name: string;
   channelType: ChannelType;
 };
 
@@ -20,7 +21,6 @@ export default function NewChannel() {
   const params = useParams();
   const businessId = params.id as string;
   const [isCreatingChannel, setIsCreatingChannel] = useState(false);
-  const [channelId, setChannelId] = useState<string | null>(null);
   const [showQr, setShowQr] = useState(false);
   const [qrCode, setQrCode] = useState<string | null>(null);
   const pollingRef = useRef<NodeJS.Timeout | null>(null);
@@ -61,8 +61,11 @@ export default function NewChannel() {
   async function onSubmit(data: ChannelForm) {
     try {
       setIsCreatingChannel(true);
-      const response = await createChannel(businessId, data.channelType);
-      setChannelId(response.channelId);
+      const response = await createChannel(
+        businessId,
+        data.name,
+        data.channelType,
+      );
       setShowQr(true);
       const qr = await getQrCode(response.channelId);
       setQrCode(qr.base64);
@@ -103,6 +106,12 @@ export default function NewChannel() {
             onSubmit={handleSubmit(onSubmit)}
             className="flex flex-col my-8"
           >
+            <span>Descripcion</span>
+            <input
+              placeholder="ej: 'ventas', 'atencion al cliente', 'reclamos'."
+              className="my-3 border p-3 rounded-md bg-background border-secondary-border"
+              {...register("name", { required: true })}
+            />
             <span>Tipo del establecimiento</span>
 
             <select

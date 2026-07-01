@@ -23,6 +23,7 @@ export default async function ChannelPage({ params }: Props) {
 
         <div className="my-6">
           <p>Tipo: {channel.type}</p>
+          <p>Descripcion: {channel.name}</p>
           <p>Estado: {channel.status}</p>
           <p>Creado: {channel.createdAt}</p>
         </div>

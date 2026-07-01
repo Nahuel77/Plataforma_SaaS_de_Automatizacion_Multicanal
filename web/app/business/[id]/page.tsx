@@ -12,6 +12,7 @@ type Props = {
 
 type Channel = {
   id: string;
+  name: string;
   type: string;
   status: string;
 };
@@ -68,6 +69,7 @@ export default async function Page({ params }: Props) {
             Nuevo Canal
           </Link>
         </div>
+        <div></div>
         <div className="my-8">
           <h3 className="text-3xl mb-6">Canales Activos</h3>
 
