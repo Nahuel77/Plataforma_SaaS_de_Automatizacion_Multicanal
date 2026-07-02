@@ -1,12 +1,14 @@
 "use client";
 
 import { deleteBusiness, editBusiness } from "@/lib/api/business.clients";
+import { Business, BusinessUpdateDTO } from "@/lib/types/business";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
 import { useForm } from "react-hook-form";
+import { useState } from "react";
 
 type Props = {
   businessId: string;
+  business: Business;
 };
 
 type BusinessForm = {
@@ -17,23 +19,38 @@ type BusinessForm = {
   businessHour?: string;
 };
 
-export default function BusinessActions({ businessId }: Props) {
+export default function BusinessActions({ businessId, business }: Props) {
   const router = useRouter();
   const [isEditing, setIsEditing] = useState(false);
 
-  const { register, handleSubmit } = useForm<BusinessForm>();
+  const {
+    register,
+    handleSubmit,
+    formState: { isSubmitting },
+  } = useForm<BusinessUpdateDTO>({
+    defaultValues: {
+      name: business.name,
+      description: business.description,
+      city: business.city,
+      address: business.address,
+      businessHour: business.businessHour,
+    },
+  });
 
   async function onEdit(data: BusinessForm) {
     try {
-      setIsEditing(true);
+      const payload = Object.fromEntries(
+        Object.entries(data).filter(
+          ([_, value]) => value !== "" && value !== undefined,
+        ),
+      );
 
-      await editBusiness(businessId, data);
+      await editBusiness(businessId, payload);
 
+      setIsEditing(false);
       router.refresh();
     } catch (err) {
       console.error(err);
-    } finally {
-      setIsEditing(false);
     }
   }
 
@@ -51,16 +68,16 @@ export default function BusinessActions({ businessId }: Props) {
       {/* ACTION BUTTONS */}
       <div>
         <button
-          onClick={() => setIsEditing(true)}
-          className="block w-full rounded-md px-6 py-3 my-3 text-white"
+          onClick={() => setIsEditing(!isEditing)}
+          className="block w-50 rounded-md px-6 py-3 my-3 text-white cursor-pointer transition hover:opacity-90"
           style={{ background: "var(--gradient-text)" }}
         >
-          Editar
+          {isEditing ? "Cancelar" : "Editar"}
         </button>
 
         <button
           onClick={handleDelete}
-          className="block w-full rounded-md px-6 py-3 my-3 text-white"
+          className="block w-50 rounded-md px-6 py-3 my-3 text-white cursor-pointer transition hover:opacity-90"
           style={{ background: "var(--gradient-text)" }}
         >
           Eliminar
@@ -74,44 +91,44 @@ export default function BusinessActions({ businessId }: Props) {
           <input
             {...register("name")}
             className="my-3 border p-3 rounded-md"
-            placeholder="nombre"
+            placeholder="Nombre"
           />
 
           <span>Descripción</span>
           <input
             {...register("description")}
             className="my-3 border p-3 rounded-md"
-            placeholder="descripcion"
+            placeholder="Descripción"
           />
 
           <span>Ciudad</span>
           <input
             {...register("city")}
             className="my-3 border p-3 rounded-md"
-            placeholder="ciudad"
+            placeholder="Ciudad"
           />
 
           <span>Dirección</span>
           <input
             {...register("address")}
             className="my-3 border p-3 rounded-md"
-            placeholder="direccion"
+            placeholder="Dirección"
           />
 
           <span>Horario</span>
           <input
             {...register("businessHour")}
             className="my-3 border p-3 rounded-md"
-            placeholder="horario"
+            placeholder="Horario"
           />
 
           <button
-            disabled={isEditing}
             type="submit"
-            className="rounded-md w-full px-6 py-3 text-white disabled:opacity-50"
+            disabled={isSubmitting}
+            className="rounded-md w-full px-6 py-3 text-white disabled:opacity-50 disabled:cursor-not-allowed"
             style={{ background: "var(--gradient-text)" }}
           >
-            {isEditing ? "Guardando..." : "Guardar cambios"}
+            {isSubmitting ? "Guardando..." : "Guardar cambios"}
           </button>
         </form>
       )}

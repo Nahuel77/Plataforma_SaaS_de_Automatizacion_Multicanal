@@ -18,6 +18,6 @@ router.post("/", authMiddleware, createBusiness);
 router.get("/:id", authMiddleware, getBusinessById);
 router.post("/:businessId/channels", authMiddleware, createChannel);
 router.get("/:businessId/channels", authMiddleware, getChannelsByBusiness);
-router.patch("/:businessId/edit", authMiddleware, editBusiness);
+router.patch("/:id", authMiddleware, editBusiness);
 
 export default router;

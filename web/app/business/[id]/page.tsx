@@ -56,7 +56,8 @@ export default async function Page({ params }: Props) {
           </div>
           <Link
             href={`/business/${business.id}/channels/new`}
-            className="flex self-end mt-5 mr-15 items-center text-xl justify-center rounded-md px-6 h-20 font-medium text-white transition hover:opacity-90 cursor-pointer"
+            className="flex self-end mt-5 mr-15 items-center text-xl justify-center
+            rounded-md px-6 h-20 font-medium text-white transition hover:opacity-90 cursor-pointer"
             style={{
               background: "var(--gradient-text)",
             }}
@@ -71,7 +72,7 @@ export default async function Page({ params }: Props) {
           </Link>
         </div>
         <div>
-          <BusinessActions businessId={id} />
+          <BusinessActions businessId={id} business={business} />
         </div>
         <div className="my-8">
           <h3 className="text-3xl mb-6">Canales Activos</h3>

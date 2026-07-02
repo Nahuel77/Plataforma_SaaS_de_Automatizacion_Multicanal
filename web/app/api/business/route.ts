@@ -1,4 +1,3 @@
-import { BusinessUpdateDTO } from "@/lib/types/business";
 import { cookies } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
 
@@ -50,26 +49,4 @@ export async function POST(req: NextRequest) {
   return NextResponse.json(data, {
     status: response.status,
   });
-}
-
-export async function editBusiness(
-  businessId: string,
-  data: BusinessUpdateDTO,
-  token?: string,
-) {
-  const res = await fetch(`${process.env.API_URL}/api/business/${businessId}`, {
-    method: "PATCH",
-    headers: {
-      "Content-Type": "application/json",
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-    },
-    body: JSON.stringify(data),
-  });
-
-  if (!res.ok) {
-    const error = await res.json();
-    throw new Error(error?.message || "Failed to update business");
-  }
-
-  return res.json();
 }
