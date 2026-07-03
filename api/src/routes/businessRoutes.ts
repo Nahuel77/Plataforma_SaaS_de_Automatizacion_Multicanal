@@ -2,6 +2,7 @@ import { Router } from "express";
 import { authMiddleware } from "../middlewares/auth.middleware";
 import {
   createBusiness,
+  deleteBusiness,
   editBusiness,
   getBusiness,
   getBusinessById,
@@ -19,5 +20,6 @@ router.get("/:id", authMiddleware, getBusinessById);
 router.post("/:businessId/channels", authMiddleware, createChannel);
 router.get("/:businessId/channels", authMiddleware, getChannelsByBusiness);
 router.patch("/:id", authMiddleware, editBusiness);
+router.delete("/:id", authMiddleware, deleteBusiness);
 
 export default router;

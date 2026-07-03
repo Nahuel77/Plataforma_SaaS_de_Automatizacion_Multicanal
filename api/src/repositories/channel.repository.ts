@@ -63,6 +63,14 @@ export class ChannelRepository {
       where: { id },
     });
   }
+
+  async deleteManyByBusinessId(businessId: string) {
+  return prisma.channel.deleteMany({
+    where: {
+      businessId,
+    },
+  });
+}
 }
 
 export const channelRepository = new ChannelRepository();

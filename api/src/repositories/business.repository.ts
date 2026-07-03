@@ -34,6 +34,7 @@ export class BusinessRepository {
     return prisma.business.findMany({
       where: {
         userId: userId,
+        deletedAt: null,
       },
       orderBy: {
         createdAt: "desc",
@@ -55,6 +56,25 @@ export class BusinessRepository {
           businessHour: data.businessHour,
         }),
       },
+    });
+  }
+
+  async delete(id: string) {
+    return prisma.$transaction(async (tx) => {
+      // 1. borrar channels físicamente
+      await tx.channel.deleteMany({
+        where: {
+          businessId: id,
+        },
+      });
+
+      // 2. soft delete del business
+      return tx.business.update({
+        where: { id },
+        data: {
+          deletedAt: new Date(),
+        },
+      });
     });
   }
 }

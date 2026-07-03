@@ -3,6 +3,7 @@ import {
   businessSchema,
   CreateBusinessDTO,
 } from "../validations/business.schemas";
+import { channelService } from "./channel/channel.service";
 
 export class BusinessService {
   async create(userId: string, data: CreateBusinessDTO) {
@@ -30,6 +31,11 @@ export class BusinessService {
 
   async editBusiness(id: string, data: any) {
     return businessRepository.edit(id, data);
+  }
+
+  async deleteBusiness(id: string) {
+    await channelService.deleteManyByBusinessId(id);
+    await businessRepository.delete(id);
   }
 }
 

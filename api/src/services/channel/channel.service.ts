@@ -3,7 +3,7 @@ import { channelRepository } from "../../repositories/channel.repository";
 import { CreateChannelInput } from "../../validations/channel.schemas";
 import { instagramProviderService } from "../providers/instagram/instagram.provider.service";
 import { whatsappProviderService } from "../providers/whatsapp/whatsapp.provider.service";
-import { ChannelStatus } from "@prisma/client";
+import { ChannelStatus, ChannelType } from "@prisma/client";
 
 export class ChannelService {
   async createChannel(data: CreateChannelInput, businessId: string) {
@@ -162,6 +162,27 @@ export class ChannelService {
       default:
         throw new Error("Unsupported channel type");
     }
+  }
+
+  async deleteManyByBusinessId(businessId: string) {
+    const channels = await channelRepository.findManyByBusinessId(businessId);
+
+    for (const channel of channels) {
+      switch (channel.type) {
+        case ChannelType.WHATSAPP:
+          await whatsappProviderService.delete(channel.id);
+          break;
+
+        // case ChannelType.INSTAGRAM:
+        //   await instagramProviderService.delete(channel.id);
+        //   break;
+
+        default:
+          throw new Error(`Unsupported channel type: ${channel.type}`);
+      }
+    }
+
+    await channelRepository.deleteManyByBusinessId(businessId);
   }
 }
 

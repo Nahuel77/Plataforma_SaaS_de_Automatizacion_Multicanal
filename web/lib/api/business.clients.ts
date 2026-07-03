@@ -44,15 +44,15 @@ export async function editBusiness(
 }
 
 export async function deleteBusiness(businessId: string) {
-  const res = await fetch(`/api/business/${businessId}/delete`, {
+  const res = await fetch(`/api/business/${businessId}`, {
     method: "DELETE",
+    credentials: "include",
   });
 
   if (!res.ok) {
     const error = await res.json();
-
-    throw new Error(error?.message || "Failed to delete channel");
+    throw new Error(error?.message || "Failed to delete business");
   }
 
-  return res.json();
+  return;
 }
