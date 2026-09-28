@@ -1,7 +1,8 @@
 import Business from "@/components/business";
 import { Sidebar } from "@/components/sidebar";
 import Link from "next/link";
-import { headers } from "next/headers";
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 
 type Business = {
   id: string;
@@ -11,13 +12,17 @@ type Business = {
 };
 
 export default async function DashboardPage() {
-  const h = await headers();
+  const token = (await cookies()).get("token")?.value;
+
+  if (!token) {
+    redirect("/login");
+  }
 
   const response = await fetch(
-    `${process.env.NEXT_PUBLIC_API_URL}/api/business`,
+    `${process.env.API_URL}/business`,
     {
       headers: {
-        cookie: h.get("cookie") ?? "",
+        Authorization: `Bearer ${token}`,
       },
       cache: "no-store",
     },

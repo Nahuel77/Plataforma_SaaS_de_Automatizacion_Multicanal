@@ -1,13 +1,17 @@
-import { headers } from "next/headers";
+import { cookies } from "next/headers";
 
 export async function getChannelById(channelId: string) {
-  const h = await headers();
+  const token = (await cookies()).get("token")?.value;
+
+  if (!token) {
+    throw new Error("Unauthorized");
+  }
 
   const response = await fetch(
-    `${process.env.NEXT_PUBLIC_API_URL}/api/channels/${channelId}`,
+    `${process.env.API_URL}/channels/${channelId}/getbyid`,
     {
       headers: {
-        cookie: h.get("cookie") ?? "",
+        Authorization: `Bearer ${token}`,
       },
       cache: "no-store",
     },

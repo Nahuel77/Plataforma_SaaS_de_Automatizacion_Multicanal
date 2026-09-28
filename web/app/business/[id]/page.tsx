@@ -1,9 +1,10 @@
 import Channel from "@/components/channel";
 import { Sidebar } from "@/components/sidebar";
-import { headers } from "next/headers";
+import { cookies } from "next/headers";
 import Link from "next/link";
 import { getBusinessById } from "@/lib/api/business.server";
 import BusinessActions from "@/lib/api/business-actions";
+import { redirect } from "next/navigation";
 
 type Props = {
   params: {
@@ -20,7 +21,11 @@ type Channel = {
 
 export default async function Page({ params }: Props) {
   const { id } = await params;
-  const h = await headers();
+  const token = (await cookies()).get("token")?.value;
+
+  if (!token) {
+    redirect("/login");
+  }
 
   if (!id) {
     throw new Error("Missing business id");
@@ -29,10 +34,10 @@ export default async function Page({ params }: Props) {
   const business = await getBusinessById(id);
 
   const response = await fetch(
-    `${process.env.NEXT_PUBLIC_API_URL}/api/channels?businessId=${business.id}`,
+    `${process.env.API_URL}/business/${business.id}/channels`,
     {
       headers: {
-        cookie: h.get("cookie") ?? "",
+        Authorization: `Bearer ${token}`,
       },
       cache: "no-store",
     },
