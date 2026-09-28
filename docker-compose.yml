@@ -1,14 +1,171 @@
 services:
   postgres:
     image: postgres:17
+    container_name: plataforma_postgres
+    restart: unless-stopped
+
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: plataforma
+
     ports:
       - "5432:5432"
 
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    networks:
+      - plataforma
+
   redis:
     image: redis:8
+    container_name: plataforma_redis
+    restart: unless-stopped
+
     ports:
       - "6379:6379"
+
+    volumes:
+      - redis_data:/data
+
+    networks:
+      - plataforma
+
+  evolution:
+    image: evoapicloud/evolution-api:latest
+    container_name: evolution_api
+    restart: unless-stopped
+
+    ports:
+      - "8080:8080"
+
+    environment:
+      SERVER_TYPE: http
+      SERVER_PORT: 8080
+
+      AUTHENTICATION_TYPE: apikey
+      AUTHENTICATION_API_KEY: ${EVOLUTION_API_KEY}
+
+      DATABASE_ENABLED: "true"
+      DATABASE_PROVIDER: postgresql
+      DATABASE_CONNECTION_URI: postgresql://postgres:postgres@postgres:5432/evolution
+
+      DATABASE_SAVE_DATA_INSTANCE: "true"
+
+      CACHE_REDIS_ENABLED: "false"
+      CACHE_LOCAL_ENABLED: "true"
+
+      CONFIG_SESSION_PHONE_CLIENT: Chrome
+      CONFIG_SESSION_PHONE_NAME: Chrome
+      CONFIG_SESSION_PHONE_VERSION: 2.3000.1033773198
+
+      QRCODE_LIMIT: 30
+
+      LOG_LEVEL: ERROR,WARN,INFO,DEBUG
+
+    volumes:
+      - evolution_instances:/evolution/instances
+
+    depends_on:
+      - postgres
+
+    networks:
+      - plataforma
+
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+
+    container_name: plataforma_api
+    restart: unless-stopped
+
+    environment:
+      NODE_ENV: development
+      PORT: 3000
+
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/plataforma
+
+      JWT_SECRET: ${JWT_SECRET}
+
+      EVOLUTION_API_URL: http://evolution:8080
+      EVOLUTION_API_KEY: ${EVOLUTION_API_KEY}
+
+    ports:
+      - "3000:3000"
+
+    volumes:
+      - ./api:/app
+      - api_node_modules:/app/node_modules
+
+    depends_on:
+      - postgres
+      - redis
+      - evolution
+
+    networks:
+      - plataforma
+
+    command: npm run dev
+
+  web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+
+    container_name: plataforma_web
+    restart: unless-stopped
+
+    environment:
+      NODE_ENV: development
+
+      API_URL: http://api:3000
+      NEXT_PUBLIC_API_URL: http://localhost:3000
+
+    ports:
+      - "3001:3001"
+
+    volumes:
+      - ./web:/app
+      - web_node_modules:/app/node_modules
+
+    depends_on:
+      - api
+
+    networks:
+      - plataforma
+
+    command: npm run dev
+
+  ngrok:
+    image: ngrok/ngrok:latest
+    container_name: plataforma_ngrok
+    restart: unless-stopped
+
+    command:
+      - "http"
+      - "api:3000"
+
+    environment:
+      NGROK_AUTHTOKEN: ${NGROK_AUTHTOKEN}
+
+    depends_on:
+      - api
+
+    ports:
+      - "4040:4040"
+
+    networks:
+      - plataforma
+
+volumes:
+  postgres_data:
+  redis_data:
+  evolution_instances:
+  api_node_modules:
+  web_node_modules:
+
+networks:
+  plataforma:
+    driver: bridge
