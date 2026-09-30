@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
 import { channelService } from "../services/channel/channel.service";
 import { createChannelSchema } from "../validations/channel.schemas";
-import { businessService } from "../services/business.service";
+import { messageSchema } from "../validations/message.schemas";
 
 export async function createChannel(req: Request, res: Response) {
   const parsed = createChannelSchema.safeParse(req.body);
@@ -101,35 +101,35 @@ export async function getChannelsByBusiness(req: Request, res: Response) {
   }
 }
 
-// export async function message(req: Request, res: Response) {
-//   const parsed = messageSchema.safeParse(req.body);
+export async function message(req: Request, res: Response) {
+  const parsed = messageSchema.safeParse(req.body);
 
-//   if (!parsed.success) {
-//     return res.status(400).json({
-//       error: parsed.error.format(),
-//     });
-//   }
+  if (!parsed.success) {
+    return res.status(400).json({
+      error: parsed.error.format(),
+    });
+  }
 
-//   const channelId = req.params.id;
+  const { id: channelId } = req.params;
 
-//   if (!channelId) {
-//     return res.status(400).json({
-//       message: "Channel id is required",
-//     });
-//   }
+  if (!channelId || Array.isArray(channelId)) {
+    return res.status(400).json({
+      message: "Channel id is required",
+    });
+  }
 
-//   try {
-//     const result = await channelService.sendMessage(channelId, parsed.data);
+  try {
+    const result = await channelService.sendMessage(channelId, parsed.data);
 
-//     return res.json(result);
-//   } catch (error) {
-//     console.error(error);
+    return res.json(result);
+  } catch (error) {
+    console.error(error);
 
-//     return res.status(500).json({
-//       message: "Failed to send message",
-//     });
-//   }
-// }
+    return res.status(500).json({
+      message: "Failed to send message",
+    });
+  }
+}
 
 export async function disconnect(req: Request, res: Response) {
   const channelId = req.params.id;

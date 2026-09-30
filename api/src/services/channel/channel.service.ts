@@ -4,6 +4,7 @@ import { CreateChannelInput } from "../../validations/channel.schemas";
 import { instagramProviderService } from "../providers/instagram/instagram.provider.service";
 import { whatsappProviderService } from "../providers/whatsapp/whatsapp.provider.service";
 import { ChannelStatus, ChannelType } from "@prisma/client";
+import { messageDTO } from "../../validations/message.schemas";
 
 export class ChannelService {
   async createChannel(data: CreateChannelInput, businessId: string) {
@@ -122,28 +123,28 @@ export class ChannelService {
     return channelRepository.findById(channelId);
   }
 
-  // async sendMessage(channelId: string, data: messageDTO) {
-  //   const channel = await channelRepository.findById(channelId);
+  async sendMessage(channelId: string, data: messageDTO) {
+    const channel = await channelRepository.findById(channelId);
 
-  //   if (!channel) {
-  //     throw new Error("Channel not found");
-  //   }
+    if (!channel) {
+      throw new Error("Channel not found");
+    }
 
-  //   switch (channel.type) {
-  //     case "WHATSAPP":
-  //       return whatsappProviderService.sendMessage(
-  //         channelId,
-  //         data.to,
-  //         data.message,
-  //       );
+    switch (channel.type) {
+      case "WHATSAPP":
+        return whatsappProviderService.sendMessage(
+          channelId,
+          data.to,
+          data.message,
+        );
 
-  //     case "INSTAGRAM":
-  //       return instagramProviderService.sendMessage(channelId, data);
+      case "INSTAGRAM":
+        return; //instagramProviderService.sendMessage(channelId, data);
 
-  //     default:
-  //       throw new Error("Unsupported channel type");
-  //   }
-  // }
+      default:
+        throw new Error("Unsupported channel type");
+    }
+  }
 
   async disconnect(channelId: string) {
     const channel = await channelRepository.findById(channelId);
