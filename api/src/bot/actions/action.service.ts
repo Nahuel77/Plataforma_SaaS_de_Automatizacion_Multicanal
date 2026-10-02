@@ -1,3 +1,4 @@
+import { ChannelService } from "../../services/channel/channel.service";
 import {
     ActionResult,
     BotAction,
@@ -6,6 +7,10 @@ import {
 
 
 export class ActionService {
+
+    constructor(
+        private channelService: ChannelService
+    ) {}
 
     async execute(
         actions: BotAction[],
@@ -33,13 +38,33 @@ export class ActionService {
 
             case "SEND_GREETING":
 
-                console.log(
-                    "Enviar saudação para:",
-                    message.senderId
-                );
+                await this.channelService.sendMessage(
+                message.channelId,
+                {
+                    to: message.senderId,
+                    message: "Olá! Como posso ajudar?"
+                }
+            );
 
-                break;
+            break;
 
+            case "SEND_MENU":
+
+            await this.channelService.sendMessage(
+                message.channelId,
+                {
+                    to: message.senderId,
+                    message:
+                        "Olá! Como posso ajudar?\n\n" +
+                        "1 - Ver preços\n" +
+                        "2 - Horários\n" +
+                        "3 - Endereço\n" +
+                        "4 - Agendamento\n" +
+                        "5 - Falar com atendente"
+                }
+            );
+
+            break;
 
             case "GET_SERVICE_PRICE":
 
@@ -49,7 +74,6 @@ export class ActionService {
                 );
 
                 break;
-
 
             case "GET_BUSINESS_HOURS":
 
@@ -127,9 +151,13 @@ export class ActionService {
 
             case "UNKNOWN_MESSAGE":
 
-                console.log(
-                    "Mensagem desconhecida"
-                );
+                await this.channelService.sendMessage(
+                message.channelId,
+                {
+                    to: message.senderId,
+                    message: "Olá! Como posso ajudar?"
+                }
+            );
 
                 break;
         }

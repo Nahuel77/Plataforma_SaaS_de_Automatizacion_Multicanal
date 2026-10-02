@@ -11,14 +11,14 @@ export class WhatsAppProviderService {
     const evolutionInstance =
       await evolutionService.createInstance(instanceName);
 
+    console.dir(evolutionInstance, { depth: null });
     const webhookUrl = `${process.env.API_URL}/webhooks/evolution`;
     const result = await evolutionService.setWebhook(instanceName, webhookUrl);
-
-    console.dir(result, { depth: null });
 
     await whatsappInstanceRepository.create({
       channelId,
       name: instanceName,
+      providerInstanceId: evolutionInstance.instance.instanceId,
       accessToken: evolutionInstance.instance.accessToken,
       status: WhatsAppInstanceStatus.CREATED,
     });

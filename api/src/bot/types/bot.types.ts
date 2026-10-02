@@ -39,7 +39,8 @@ export type IntentType =
     | "CONFIRM"
     | "CANCEL"
     | "HUMAN"
-    | "UNKNOWN";
+    | "UNKNOWN"
+    | "MENU";
 
 
 export interface Intent {
@@ -55,6 +56,7 @@ export interface Interpretation {
 
 export type BotActionType =
     | "SEND_GREETING"
+    | "SEND_MENU"
     | "GET_SERVICE_PRICE"
     | "GET_BUSINESS_HOURS"
     | "SEND_LOCATION"

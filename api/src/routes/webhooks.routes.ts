@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { evolutionWebhook } from "../controllers/webhook.controller";
+import { evolutionWebhook } from "../evolution/evolution.webhook.controller";
 
 const router = Router();
 

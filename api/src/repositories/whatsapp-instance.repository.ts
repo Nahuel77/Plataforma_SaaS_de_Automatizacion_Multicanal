@@ -1,8 +1,12 @@
 import { Prisma, WhatsAppInstanceStatus } from "@prisma/client";
+
 import { prisma } from "../config/prisma";
 
 export class WhatsAppInstanceRepository {
-  async create(data: Prisma.WhatsAppInstanceUncheckedCreateInput) {
+
+  async create(
+    data: Prisma.WhatsAppInstanceUncheckedCreateInput
+  ) {
     return prisma.whatsAppInstance.create({
       data,
     });
@@ -20,7 +24,21 @@ export class WhatsAppInstanceRepository {
     });
   }
 
-  async update(id: string, data: Prisma.WhatsAppInstanceUpdateInput) {
+  async findByProviderInstanceId(
+    providerInstanceId: string
+  ) {
+    return prisma.whatsAppInstance.findUnique({
+      where: { providerInstanceId },
+      include: {
+        channel: true,
+      },
+    });
+  }
+
+  async update(
+    id: string,
+    data: Prisma.WhatsAppInstanceUpdateInput
+  ) {
     return prisma.whatsAppInstance.update({
       where: { id },
       data,
@@ -47,12 +65,17 @@ export class WhatsAppInstanceRepository {
     });
   }
 
-  async updateStatus(channelId: string, status: WhatsAppInstanceStatus) {
+  async updateStatus(
+    channelId: string,
+    status: WhatsAppInstanceStatus
+  ) {
     return prisma.whatsAppInstance.update({
       where: { channelId },
       data: { status },
     });
   }
+
 }
 
-export const whatsappInstanceRepository = new WhatsAppInstanceRepository();
+export const whatsappInstanceRepository =
+  new WhatsAppInstanceRepository();

@@ -56,17 +56,17 @@ El sistema debe permitir:
 
 # 4. Relaciones de la DB
 
-User
-└── Business
-----└── Channel
---------├── type = WHATSAPP
---------│----└── WhatsAppInstance
---------│---------├── name
---------│---------├── accessToken
---------│---------└── status
---------│
---------└── type = INSTAGRAM
--------------└── InstagramInstance
-------------------├── instagramAccountId
-------------------├── pageId
-------------------└── accessToken
+User</br>
+└── Business</br>
+----└── Channel</br>
+--------├── type = WHATSAPP</br>
+--------│----└── WhatsAppInstance</br>
+--------│---------├── name</br>
+--------│---------├── accessToken</br>
+--------│---------└── status</br>
+--------│</br>
+--------└── type = INSTAGRAM</br>
+-------------└── InstagramInstance</br>
+------------------├── instagramAccountId</br>
+------------------├── pageIdv</br>
+------------------└── accessToken</br>

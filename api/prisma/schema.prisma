@@ -91,6 +91,7 @@ model WhatsAppInstance {
 
   channelId String  @unique
   channel   Channel @relation(fields: [channelId], references: [id], onDelete: Cascade)
+  providerInstanceId String @unique
 
   name        String
   accessToken String? @unique

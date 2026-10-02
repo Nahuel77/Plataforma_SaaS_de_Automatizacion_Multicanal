@@ -91,6 +91,7 @@ services:
 
       EVOLUTION_API_URL: http://evolution:8080
       EVOLUTION_API_KEY: ${EVOLUTION_API_KEY}
+      API_URL: ${API_URL}
 
     ports:
       - "3000:3000"

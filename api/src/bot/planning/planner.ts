@@ -10,6 +10,8 @@ export class BotPlanner {
   }
   private planIntent(intent: Intent): BotAction[] {
     switch (intent.type) {
+      case "MENU":
+    return [{ type: "SEND_MENU" }];
       case "GREETING":
         return [{ type: "SEND_GREETING" }];
       case "PRICE":

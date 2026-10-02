@@ -17,19 +17,19 @@ export class ChannelRepository {
   }
 
   async findById(id: string) {
-    return prisma.channel.findUnique({
-      where: {
-        id,
-        status: {
-          not: ChannelStatus.DISABLED,
-        },
+  return prisma.channel.findFirst({
+    where: {
+      id,
+      status: {
+        not: ChannelStatus.DISABLED,
       },
-      include: {
-        whatsappInstance: true,
-        instagramInstance: true,
-      },
-    });
-  }
+    },
+    include: {
+      whatsappInstance: true,
+      instagramInstance: true,
+    },
+  });
+}
 
   async findManyByBusinessId(businessId: string) {
     return prisma.channel.findMany({

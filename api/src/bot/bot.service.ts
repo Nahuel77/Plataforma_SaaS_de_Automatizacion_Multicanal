@@ -1,3 +1,4 @@
+import { channelService } from "../services/channel/channel.service";
 import { ActionService } from "./actions/action.service";
 import { ContextService } from "./conversation/context.service";
 import { MessageInterpreter } from "./interpretation/interpreter";
@@ -75,3 +76,13 @@ export class BotService {
         }
     }
 }
+
+const actionService = new ActionService(channelService);
+
+export const botService = new BotService(
+    new MessageNormalizer(),
+    new ContextService(),
+    new MessageInterpreter(),
+    new BotPlanner(),
+    actionService
+);

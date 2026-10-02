@@ -1,5 +1,4 @@
-import { ConversationContext } from "../conversation/context.service";
-import { NormalizedMessage } from "../types/bot.types";
+import { NormalizedMessage, ConversationContext } from "../types/bot.types";
 
 export type IntentType =
     | "GREETING"
@@ -12,7 +11,8 @@ export type IntentType =
     | "CONFIRM"
     | "CANCEL"
     | "HUMAN"
-    | "UNKNOWN";
+    | "UNKNOWN"
+    | "MENU";
 
 
 export type Intent = {
@@ -37,6 +37,20 @@ export class MessageInterpreter {
         const intents: Intent[] = [];
 
         const text = message.normalized;
+
+        /*
+         * Menu
+         */
+
+        if (
+            text === "menu" ||
+            text === "menu principal"
+        ) {
+            intents.push({
+                type: "MENU",
+                entities: {},
+            });
+        }
 
         /*
          * Context-dependent interpretation
