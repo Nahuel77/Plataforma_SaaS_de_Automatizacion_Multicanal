@@ -30,14 +30,12 @@ export class BotService {
                 message.text
             );
 
-
         // 2. Obtener contexto
 
         const context =
             await this.contextService.getContext(
                 message.conversationId
             );
-
 
         // 3. Interpretar mensaje
 
@@ -47,14 +45,12 @@ export class BotService {
                 context
             );
 
-
         // 4. Crear plan de acciones
-
+        
         const plan =
             this.planner.createPlan(
                 interpretation
             );
-
 
         // 5. Ejecutar acciones
 
@@ -63,7 +59,6 @@ export class BotService {
                 plan,
                 message
             );
-
 
         // 6. Actualizar contexto
 

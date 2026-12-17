@@ -7,9 +7,6 @@ export class EvolutionWebhookService {
     async handle(payload: any): Promise<void> {
 
         const event = payload?.event;
-        console.log("WEBHOOK EVENT:", payload?.event);
-        console.log("WEBHOOK INSTANCE:", payload?.instance);
-        console.log("WEBHOOK DATA INSTANCE ID:", payload?.data?.instanceId);
 
         switch (event) {
 
@@ -29,24 +26,15 @@ export class EvolutionWebhookService {
     }
 
     private async handleMessage(data: any): Promise<void> {
-        console.log("========== HANDLE MESSAGE ==========");
-        console.log("FROM ME:", data?.key?.fromMe);
-        console.log("TEXT:", data?.message?.conversation);
-        console.log("INSTANCE ID:", data?.instanceId);
 
         if (data?.key?.fromMe) {
             return;
         }
 
-        console.log("BUSCANDO INSTANCIA EN DB...");
-
         const instance =
             await whatsappInstanceRepository.findByProviderInstanceId(
                 data.instanceId
             );
-
-        console.log("BUSQUEDA DB TERMINADA");
-        console.log("DATABASE INSTANCE:", instance);
 
         if (!instance) {
             console.error(
@@ -57,8 +45,6 @@ export class EvolutionWebhookService {
             return;
         }
 
-        console.log("PARSEANDO MENSAJE...");
-
         const message =
             evolutionMessageParser.parse(
                 data,
@@ -66,12 +52,7 @@ export class EvolutionWebhookService {
                 instance.channelId
             );
 
-        console.log("PARSED MESSAGE:", message);
-
-        console.log("LLAMANDO BOT SERVICE...");
-
         await botService.processMessage(message);
-        console.log("BOT PROCESSING FINISHED");
     }
 }
 

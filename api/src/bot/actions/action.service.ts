@@ -155,7 +155,7 @@ export class ActionService {
                 message.channelId,
                 {
                     to: message.senderId,
-                    message: "Olá! Como posso ajudar?"
+                    message: "Message default, testeando bot, pls ignore"
                 }
             );
 

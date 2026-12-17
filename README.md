@@ -70,3 +70,7 @@ User</br>
 ------------------├── instagramAccountId</br>
 ------------------├── pageIdv</br>
 ------------------└── accessToken</br>
+
+TODO: Pensar en como suministrar de la mejor manera una relacion de tiempo. El bot debe poder conocer el dia actual y hora para establecer respuestas a preguntas como ¿Tiene turno para mañana?
+
+TODO: Agregar opcion de excepciones ademas de FromMe, para desactivar el bot a numeros especificados por el ususario. Podria ser que un usuario use su numero personal para atender clientes.

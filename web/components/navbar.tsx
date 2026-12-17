@@ -12,7 +12,7 @@ export function Navbar() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
         {/* Logo */}
         <Link href="/" className="text-xl font-bold tracking-tight">
-          SaaS<span className="text-primary">Flow</span>
+          Sa<span className="text-primary">lem</span>
         </Link>
 
         {/* Links */}
