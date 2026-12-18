@@ -4,6 +4,7 @@ import { loginSchema, registerSchema } from "../validations/auth.schemas";
 
 export async function register(req: Request, res: Response) {
   const parsed = registerSchema.safeParse(req.body);
+  console.log("req.body parsed: " + req);
 
   if (!parsed.success) {
     return res.status(400).json(parsed.error.flatten);
