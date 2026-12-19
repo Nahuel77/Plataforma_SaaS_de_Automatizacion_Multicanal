@@ -8,8 +8,9 @@ import type {
 
 export const authService = {
   async login(data: LoginRequest): Promise<LoginResponse> {
+    console.log("login en authService")
     const response = await apiClient.post("/auth/login", data);
-
+    console.log("respuesta en service: ", response)
     return response.data;
   },
 

@@ -19,16 +19,15 @@ export type BusinessType =
 
 export type User = {
   id: string;
-  name: string;
   email: string;
-  businessType: BusinessType;
-  createdAt?: string;
 };
 
 export type LoginResponse = {
-  user: User;
-  accessToken: string;
-  refreshToken?: string;
+  token: string;
+  user: {
+    id: string;
+    email: string;
+  };
 };
 
 export type RegisterResponse = {

@@ -29,6 +29,14 @@ apiClient.interceptors.request.use(
 apiClient.interceptors.response.use(
   (response) => response,
   async (error) => {
+    console.log("========== AXIOS ERROR ==========");
+    console.log("Message:", error.message);
+    console.log("Code:", error.code);
+    console.log("URL:", error.config?.baseURL + error.config?.url);
+    console.log("Method:", error.config?.method);
+    console.log("Status:", error.response?.status);
+    console.log("Response data:", error.response?.data);
+    console.log("=================================");
     if (error.response?.status === 401) {
       const url = error.config?.url ?? "";
 

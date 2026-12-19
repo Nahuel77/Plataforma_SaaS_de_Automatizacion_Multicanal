@@ -40,14 +40,13 @@ export function AuthProvider({ children }: PropsWithChildren) {
       try {
         const token = await tokenStorage.getAccessToken();
 
-        if (!token) {
-          return;
-        }
+        if (!token) return;
 
         const response = await authService.getMe();
 
         setUser(response.user);
-      } catch {
+      } catch (error) {
+        console.log("Error restoring session:", error);
         await tokenStorage.clearTokens();
         setUser(null);
       } finally {
@@ -62,22 +61,16 @@ export function AuthProvider({ children }: PropsWithChildren) {
   async function login(data: LoginRequest) {
     const response = await authService.login(data);
 
-    await tokenStorage.saveTokens(
-      response.accessToken,
-      response.refreshToken
-    );
+    await tokenStorage.saveAccessToken(response.token);
 
     setUser(response.user);
   }
-
+  
   // Registro
   async function register(data: RegisterRequest) {
     const response = await authService.register(data);
 
-    await tokenStorage.saveTokens(
-      response.accessToken,
-      response.refreshToken
-    );
+    await tokenStorage.saveAccessToken(response.accessToken);
 
     setUser(response.user);
   }

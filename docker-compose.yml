@@ -120,7 +120,8 @@ services:
 
     environment:
       NODE_ENV: development
-      EXPO_PUBLIC_API_URL: http://localhost:3000/api
+      # Usar IP privada del desarrollador
+      EXPO_PUBLIC_API_URL: http://10.125.136.100:3000
 
     ports:
       - "8081:8081"

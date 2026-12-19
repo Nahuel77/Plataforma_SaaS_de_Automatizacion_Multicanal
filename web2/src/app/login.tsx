@@ -244,7 +244,7 @@ const createStyles = (colors: Theme["colors"]) =>
     },
   });
 
-export default function LoginScreen() {
+export default function LoginScreen() { 
   const router = useRouter();
   const { theme } = useTheme();
   const { login, isLoading } = useAuth();
@@ -257,7 +257,7 @@ export default function LoginScreen() {
   const [showPassword, setShowPassword] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  async function handleLogin() {
+  async function handleLogin() {  
     if (!email.trim() || !password) {
       Alert.alert(
         "Campos obrigatórios",
@@ -268,7 +268,7 @@ export default function LoginScreen() {
 
     try {
       setIsSubmitting(true);
-
+      console.log("submiting: ", isSubmitting);
       await login({
         email: email.trim(),
         password,
